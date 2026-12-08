@@ -51,6 +51,15 @@ helper scans the disc about 10 seconds after its Java starts; if the scan
 finds no region it uses the first line of psr20_value.txt. Either way it
 then puts the player's own interface back, so disc menus keep working.
 
+HDMV-ONLY DISCS (Method 3 only)
+-------------------------------
+Old discs that use the HDMV menu system (no Java) cannot run the helper:
+there is no BDMV/JAR folder on the disc. Use the region switch (Method 3)
+instead. Examples: Charlie's Angels: Full Throttle (the first Blu-ray), Fox's
+2006 wave (Fantastic Four, Kingdom of Heaven, Kiss of the Dragon, The
+Transporter), Warner rental discs, many small/European BD-Rs. Check a disc on
+a computer: BDMV/JAR present = BD-J; absent = HDMV-only.
+
 THE ONE RULE: the first disc after a power-on must be one the player starts
 anyway — a region-free / A+B disc, or any disc from the player's own region
 (locked discs are fine — Chernobyl, A+B, is what we use). A disc checks the region in its first

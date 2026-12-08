@@ -539,6 +539,30 @@ Full details, including why each run matters: [testing/US-UK-test-protocol.md](t
 
 ## FAQ
 
+### Which discs don't work with the helper (HDMV-only)?
+
+Methods 1 and 2 need the disc to run Java (BD-J). Older discs that use the
+simpler **HDMV** menu system have no Java at all — the helper never starts,
+so those discs play only via [Method 3](#method-3--region-switcher-no-stick-while-watching).
+
+Check a disc: open it on a computer and look for `BDMV/JAR`. A JAR folder
+with `.jar` files = BD-J (the helper works). No JAR = HDMV-only.
+
+Known HDMV-only examples (not exhaustive — the only reliable test is the
+JAR folder):
+
+- Charlie's Angels: Full Throttle (2006, the first Blu-ray, authored in HDMV)
+- Fox's first wave (Nov 2006): Fantastic Four, Kingdom of Heaven (Director's
+  Cut), Kiss of the Dragon, The Transporter
+- Warner rental discs (movie + trailers; often HDMV even when the retail
+  version is BD-J)
+- Many smaller/European/German BD-R releases
+
+The discs this project tested (Jigsaw, The Hurt Locker, Wall-E, Before
+Sunrise, Chernobyl) are all BD-J. If a disc's menu appears but the helper
+leaves no entry on the stick, check for the JAR folder before assuming the
+helper failed.
+
 ### Which USB port should I use?
 
 Use whichever USB port your player has. The UB450 has one on the front; other models may have front and rear ports. Either works.
