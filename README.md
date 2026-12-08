@@ -699,23 +699,27 @@ DVD uses one region number (0–6); `0` is the region-free value. This is **not 
 
 ### Can the player be made region-free (play A and B at the same time)?
 
-**Yes, with [Method 2](#method-2--per-disc-value), since 30 Oct 2026.**
-With the helper set to `1`, the tested locked A disc, the tested locked B disc
-and an A+B disc all played with working menus in one session. The first disc
-after a boot must be one the player starts anyway (A+B, or any disc of its own region — locked is fine);
-every disc after it plays. The helper sets the region register and then puts
-the player's own interface back — leaving that replacement in place is what
-used to leave disc menus dead (Jigsaw, 29 Oct 2026). Method 3 (set the
-player's own region, no stick) is still the simpler route for one region.
+**Not for every disc — but the tested set plays, with [Method 1](#method-1--automatic-per-disc-region) (the automatic helper).**
+Jigsaw (locked A), The Hurt Locker (locked B), Wall-E and Before Sunrise
+Criterion (locked A) and Chernobyl (A+B) all played in one session with
+working menus, no per-disc value. The first disc after a boot must be one
+the player starts anyway (A+B, or any disc of its own region — locked is
+fine); every disc after it plays. The helper sets the region register and
+then puts the player's own interface back — leaving that replacement in
+place is what used to leave disc menus dead (Jigsaw, 29 Oct 2026).
 
-That is not a universal guarantee either. Discs check the region differently:
-the locked A disc accepts only `1` (it refused `7`), the locked B disc is lax
-(it plays at `1`, `2` and `7`). A locked region B disc that checks strictly
-would need `2`, and then region A discs stop playing. Values above `7` are
-unsafe — `255` blanked the picture. The technical reason is in
-`docs/region-bitmask-finding.md`.
+That is not a universal guarantee. Discs check the region differently: the
+tested locked A disc accepts only `1` (it refused `7`); the tested locked B
+disc is lax (it plays at `1`, `2` and `7`). A locked region B disc that
+checks strictly would need `2`, and then region A discs stop playing. Values
+above `7` are unsafe — `255` blanked the picture. For a disc the scanner
+does not recognise, [Method 2](#method-2--per-disc-value) uses
+`psr20_value.txt` as the manual value. [Method 3](#method-3--region-switcher-no-stick-while-watching)
+(set the player's own region, no stick) is still the simpler route for one
+region.
 
 True region-free firmware for every disc is not provided by this project.
+The technical reason is in `docs/region-bitmask-finding.md`.
 
 **[Back to contents](#contents)**
 
