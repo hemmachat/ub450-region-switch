@@ -132,10 +132,15 @@ recognises the disc-side check patterns seen so far; an unrecognised disc
 writes what it found to `auto_region.txt` and uses the manual fallback when
 the file is on the stick.
 
-### Build (from the repository)
+### Build (optional — the jar ships in the repository)
 
-Needs the same extracted BD-J classes and firmware image as the in-process
-tools in this repository:
+**You do not need a Java compiler or the firmware file.** The tested jar is
+`usb-files/BDJ-auto.jar`; copy it to the stick as `BDJ.jar` (see the setup
+below). The rest of this section is only for rebuilding it from source, e.g.
+to change the code or target another firmware/model.
+
+The rebuild needs a JDK (`javac`/`javap`), the extracted BD-J classes and the
+firmware image used by the in-process tools:
 
     javac --release 8 -cp analysis/.bdj-root/classes -d out \
         testing/inprocess-experiment/AutoRegionPatch.java
