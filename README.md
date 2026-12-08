@@ -1,8 +1,9 @@
 # DP-UB450 / UB150 — Blu-ray Region Switch
 
 Play Blu-ray and DVD discs from other regions on a DP-UB450, DP-UB150 or
-similar MediaTek-based player. No soldering, no permanent changes, fully
-reversible.
+similar MediaTek-based player. No soldering. Methods 1 and 2 leave the
+player's stored region alone; Method 3 changes it persistently and carries a
+risk — read its warning before using it.
 
 > **Method 1 (automatic, recommended — tested 8 Dec 2026):** the auto helper
 > reads the playing disc's own region check and sets the player's region to
@@ -330,6 +331,19 @@ that file plus your `psr20_value.txt` is what to send (see
 [Something not working?](#something-not-working-send-us-these-files)).
 
 ## Method 3 — region switcher (no stick while watching)
+
+> **This method changes the player, and a bad write can leave it unusable.**
+> Unlike Methods 1 and 2, which only set a register in memory, this writes the
+> player's **stored** region setting — it survives power-off. If the write is
+> interrupted, or the value is wrong for your model or firmware, the player
+> can end up on the wrong region or stop starting correctly. The tool backs
+> the original bytes up on the stick before the first write
+> (`.config_backup.txt`, `.bd_backup.bin`, `.dvd_backup.bin`); creating an
+> empty `RESTORE` file on the stick and running it once puts them back. That
+> recovery has not been tested on every model. **Only use this method on a
+> player you can afford to lose.** Tested units: AU UB450GN (keeps the
+> value), an EU UB150 (needs the cord pull), UK/US units (some rewrite their
+> config at a clean power-off — unplug at the wall).
 
 This sets the player's own Blu-ray region to one value and keeps it. The stick
 is only needed while the tool runs; remove it for playback. One region at a

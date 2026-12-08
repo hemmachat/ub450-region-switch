@@ -23,6 +23,13 @@ THREE WAYS TO USE THIS STICK
   Region switch (Method 3, simple): set bd_region.txt to 1, 2 or 4, run this
   stick once, then unplug the player at the wall and remove the stick. The
   player keeps that region and needs no stick while watching.
+  WARNING: this changes the player. Unlike the automatic and per-disc
+  methods, it writes the player's stored region; a wrong or interrupted
+  write can leave it on the wrong region or unable to start. The original
+  bytes are backed up on this stick (.config_backup.txt, .bd_backup.bin,
+  .dvd_backup.bin); an empty RESTORE file on the stick, run once, puts them
+  back (not tested on every model). Only use it on a player you can afford
+  to lose.
 
 AUTOMATIC (both regions, stick stays in)
 ----------------------------------------
