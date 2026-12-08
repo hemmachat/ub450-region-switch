@@ -38,6 +38,27 @@ There are three ways to use it:
 
 All three start by [downloading the repository](#common-setup); building a jar is only needed for Method 3 (`BDJ.jar`) — Methods 1 and 2 use `usb-files/BDJ-auto.jar`, which ships in the repository.
 
+## Contents
+
+- [What you need](#what-you-need)
+- [Common setup](#common-setup)
+- [Make the USB automatically (optional)](#make-the-usb-automatically-optional)
+- [Method 1 — automatic per-disc region](#method-1--automatic-per-disc-region)
+- [Method 2 — per-disc value](#method-2--per-disc-value)
+- [Method 3 — region switcher](#method-3--region-switcher-no-stick-while-watching)
+- [How to undo it](#how-to-undo-it)
+- [Something not working? Send us these files](#something-not-working-send-us-these-files)
+- [Help test US, UK and EU players](#help-test-us-uk-and-eu-players)
+- [FAQ](#faq)
+- [How it works](#how-it-works)
+- [Building from source](#building-from-source)
+- [Tests](#tests)
+- [Credits](#credits)
+- [Changelog](#changelog)
+- [License](#license)
+
+**[Back to contents](#contents)**
+
 ## What you need
 
 > Warning: you must be comfortable to run the command line on your machine e.g. using Windows prompt. If not, these steps might not be for you. So, please ask someone else to do it for you instead.
@@ -56,6 +77,8 @@ Everything above is needed for all three methods. **Method 3** (the region switc
   - macOS: `brew install squashfs`
   - Linux: `sudo apt install squashfs-tools` (often pre-installed)
   - Windows: use WSL (Windows Subsystem for Linux), then follow the Linux instructions
+
+**[Back to contents](#contents)**
 
 ## Common setup
 
@@ -91,6 +114,8 @@ The script will:
 
 You should see output ending with `Done.` and a SHA-256 hash.
 
+**[Back to contents](#contents)**
+
 ## Make the USB automatically (optional)
 
 `make-usb.py` asks a couple of questions and writes the stick for either
@@ -116,6 +141,8 @@ stick (this page's Method 2) unless you pass `--method`:
 
 This needs Python 3, which the per-disc stick does not otherwise require —
 the manual copy in its setup section does the same thing.
+
+**[Back to contents](#contents)**
 
 ## Method 1 — automatic per-disc region
 
@@ -173,6 +200,8 @@ the firmware image and a JDK), see
    the class runs.
 
 The player's config gate stays at 3; nothing persistent is written.
+
+**[Back to contents](#contents)**
 
 ## Method 2 — per-disc value
 
@@ -330,6 +359,8 @@ the restore (`restored=`, `get20 real=`). If a disc is refused or the screen sta
 that file plus your `psr20_value.txt` is what to send (see
 [Something not working?](#something-not-working-send-us-these-files)).
 
+**[Back to contents](#contents)**
+
 ## Method 3 — region switcher (no stick while watching)
 
 > **This method changes the player, and a bad write can leave it unusable.**
@@ -456,6 +487,8 @@ Tested on a DP-UB450GN (Australia, firmware V127), 26-29 Oct 2026: Jigsaw
 value. Playing both regions without switching is the idea behind the
 [Method 2](#method-2--per-disc-value).
 
+**[Back to contents](#contents)**
+
 ## How to undo it
 
 If you ever want to go back to your original region:
@@ -466,6 +499,8 @@ If you ever want to go back to your original region:
 For the per-disc region helper, undoing is simpler: pull the USB out — with no stick the player uses its own region again.
 
 The player will restore your original region from the backup that was saved during the first run (including the EEPROM DVD region, if it was changed). The backup is created on the first run of the tool — if you ran it before, the backup holds the values from that first run, not necessarily the factory values.
+
+**[Back to contents](#contents)**
 
 ## Something not working? Send us these files
 
@@ -510,6 +545,8 @@ Also write down: your **model number** (back label, e.g. `DP-UB450`), the
 and what region it is, and the exact text of any message on screen. A photo of
 the screen helps.
 
+**[Back to contents](#contents)**
+
 ## Help test US, UK and EU players
 
 On some US, UK and EU units the player writes the region but shows the old
@@ -536,6 +573,8 @@ Send `log-1.txt`, `log-2.txt`, `log-3.txt`, `dump-1.bin`, `dump-2.bin` (and
 your model and firmware version, in a [GitHub issue](https://github.com/hemmachat/ub450-region-switch/issues).
 The dot-files are hidden in Finder — press <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>.</kbd>.
 Full details, including why each run matters: [testing/US-UK-test-protocol.md](testing/US-UK-test-protocol.md).
+
+**[Back to contents](#contents)**
 
 ## FAQ
 
@@ -678,6 +717,8 @@ unsafe — `255` blanked the picture. The technical reason is in
 
 True region-free firmware for every disc is not provided by this project.
 
+**[Back to contents](#contents)**
+
 ## How it works
 
 The player has a BD-Java debug mode that loads boot classes from a USB drive. The build script extracts the boot classes from your firmware file, makes a small change to allow running a shell script, and packages the result as `BDJ.jar`. When you insert a disc with the USB plugged in, the script runs and does two things:
@@ -686,6 +727,8 @@ The player has a BD-Java debug mode that loads boot classes from a USB drive. Th
 2. **EEPROM direct write** — writes the DVD region to the hardware EEPROM at offset 0x200, where the firmware reads it at every boot. Off unless a `DVD_EEPROM` file is on the USB; see [What about DVDs?](#what-about-dvds).
 
 The Blu-ray region is set to the value in `bd_region.txt` (1 = A by default), not to "all regions": the player stores any byte, but for values it does not recognise as a region it uses its own region instead. The per-disc helper described above exploits that. With the byte at `3` **and the helper loaded**, the player starts the disc's Java, and the disc's own check compares its region with the player's region register (PSR 20), which the helper sets to `1` — but that check runs in the disc's first seconds, before the helper's patch about 10 seconds after the disc starts. A freshly inserted locked disc is therefore refused (measured 30 Oct 2026 with PSR 20 patched at 10 s and at 90 s); a disc the player starts anyway (A+B, or any disc of its own region — locked is fine) sets the register first, and every disc after it in that session plays. After setting the register the helper puts the player's own interface back, which is what keeps disc menus working. With the stick out, a locked disc is refused before its Java starts (29 Oct 2026). See `docs/region-bitmask-finding.md`. The DVD region defaults to 1 (US) unless overridden by a `dvd_region.txt` file on the USB. The original values are backed up to the USB first. No firmware is modified. No network connection is needed.
+
+**[Back to contents](#contents)**
 
 ## Building from source
 
@@ -698,6 +741,8 @@ The `build/build.py` script does everything:
 It requires Python 3 and `unsquashfs`. If you already have `BDJ.czf` extracted, you can pass it directly instead of the firmware file.
 
 No proprietary code is included in this repository. The build script operates on files you obtain from your own player's firmware.
+
+**[Back to contents](#contents)**
 
 ## Tests
 
@@ -725,9 +770,13 @@ python3 testing/usb-agent/test_agent.py    # agent scripts
 The tests need `python3`, `javac`/`javap` for the class-file suites, and a
 shell. They do not need a player or a firmware file.
 
+**[Back to contents](#contents)**
+
 ## Credits
 
 Region codes: the player accepts `1` (A), `2` (B) and `4` (C) as single region codes. The values were checked against the [Blu-ray specification (PSR 20)](https://videolan.videolan.me/libbluray/player__settings_8h.html) via libbluray, but playback tests on a UB450GN (26 Oct 2026) show stock firmware does **not** treat the byte as a PSR 20 bitmask: `7` falls back to the player's own region. DVD values follow the [DVD region code standard](https://en.wikipedia.org/wiki/DVD_region_code). The BD-Java debug mode is a standard feature of the CVM runtime used in MediaTek-based Blu-ray players.
+
+**[Back to contents](#contents)**
 
 ## Changelog
 
@@ -824,6 +873,8 @@ Region codes: the player accepts `1` (A), `2` (B) and `4` (C) as single region c
 > - This tool is intended for use on your own player with discs you legally own. It does not bypass copy protection — AACS, BD+, and Cinavia remain fully intact.
 > - Region coding controls where a disc can be played, not whether it can be copied. In Australia, circumventing geographic market restrictions on non-game media is permitted under the Copyright Act 1968 (s 10(1)). Laws differ by country — check your local rules.
 > - This software is provided as-is, without warranty. Use at your own risk. Modifying your player's configuration may void your warranty. Always back up your original settings (the script does this automatically).
+
+**[Back to contents](#contents)**
 
 ## License
 
