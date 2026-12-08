@@ -4,13 +4,15 @@
 Asks which method you want and the few values that matter, writes the stick
 and verifies every file against the repository by SHA-256.
 
-  Method 1 (recommended): play both regions. USB stays in the player; the
-  first disc after a boot must be one the player starts anyway and reaches
-  its menu.
-  Method 2: region switcher. One region at a time, USB only while it runs.
+  Method 1 (recommended): automatic. Reads each disc's own region check and
+  sets the player to it. USB stays in the player; the first disc after a boot
+  must be one the player starts anyway and reaches its menu.
+  Method 2: per-disc value. One value (default 1) for every disc; same jar,
+  no scanning.
+  Method 3: region switcher. One region at a time, USB only while it runs.
 
 Run:  python3 make-usb.py
-Flags (for scripted use): --method 1|2 --usb DIR [--psr20 N] [--bd 1|2|4]
+Flags (for scripted use): --method 1|2|3 --usb DIR [--psr20 N] [--bd 1|2|4]
                           [--dvd 0-6|skip] [--jar PATH] [--yes]
 """
 import argparse
@@ -56,10 +58,10 @@ def copy_checked(src, dst):
         raise RuntimeError("copy of %s does not match the source" % os.path.basename(src))
 
 
-def write_method1(dst, psr20):
+def write_helper_stick(dst, psr20, auto):
     for name, src in [
         ("BDJ_DEBUG", os.path.join(USB_SRC, "BDJ_DEBUG")),
-        ("BDJ.jar", os.path.join(USB_SRC, "BDJ-region-helper.jar")),
+        ("BDJ.jar", os.path.join(USB_SRC, "BDJ-auto.jar")),
         ("run.sh", os.path.join(USB_SRC, "run.sh")),
         ("bd_region.txt", os.path.join(USB_SRC, "bd_region.txt")),
     ]:
@@ -68,9 +70,25 @@ def write_method1(dst, psr20):
     with open(os.path.join(dst, "psr20_value.txt"), "w") as f:
         f.write("%d\n" % psr20)
     open(os.path.join(dst, "dvd_region.txt"), "w").close()
+    if auto:
+        for name in ("auto_scan.txt", "auto_enable.txt"):
+            copy_checked(os.path.join(USB_SRC, name), os.path.join(dst, name))
 
 
-def write_method2(dst, jar, bd, dvd):
+def write_method1(dst, psr20):
+    write_helper_stick(dst, psr20, auto=True)
+
+
+def write_method2(dst, psr20):
+    write_helper_stick(dst, psr20, auto=False)
+    # A leftover auto flag from an earlier Method 1 stick would re-enable the scan.
+    for name in ("auto_scan.txt", "auto_enable.txt"):
+        path = os.path.join(dst, name)
+        if os.path.exists(path):
+            os.remove(path)
+
+
+def write_method3(dst, jar, bd, dvd):
     for name, src in [
         ("BDJ_DEBUG", os.path.join(USB_SRC, "BDJ_DEBUG")),
         ("run.sh", os.path.join(USB_SRC, "run.sh")),
@@ -91,30 +109,35 @@ def write_method2(dst, jar, bd, dvd):
 
 def main():
     ap = argparse.ArgumentParser(description="Build the region-switch USB stick.")
-    ap.add_argument("--method", choices=["1", "2"])
+    ap.add_argument("--method", choices=["1", "2", "3"])
     ap.add_argument("--usb", help="path to the mounted USB stick")
-    ap.add_argument("--psr20", help="Method 1 value (0-7, default 1)")
-    ap.add_argument("--bd", help="Method 2 Blu-ray value: 1, 2 or 4")
-    ap.add_argument("--dvd", help="Method 2 DVD value: 0-6 or skip")
-    ap.add_argument("--jar", help="Method 2: path to a built BDJ.jar")
+    ap.add_argument("--psr20", help="Method 1/2 region value (0-7, default 1)")
+    ap.add_argument("--bd", help="Method 3 Blu-ray value: 1, 2 or 4")
+    ap.add_argument("--dvd", help="Method 3 DVD value: 0-6 or skip")
+    ap.add_argument("--jar", help="Method 3: path to a built BDJ.jar")
     ap.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     a = ap.parse_args()
 
-    method = a.method or ("1" if a.yes else ask("Which method? 1 = both regions (recommended), 2 = region switcher", "1"))
-    if method not in ("1", "2"):
-        return fail("method must be 1 or 2")
+    method = a.method or ("1" if a.yes else ask(
+        "Which method? 1 = automatic (recommended), 2 = per-disc value, 3 = region switcher", "1"))
+    if method not in ("1", "2", "3"):
+        return fail("method must be 1, 2 or 3")
     usb = a.usb or ask("USB stick path (the mounted volume)")
     if not usb or not os.path.isdir(usb):
         return fail("USB path does not exist or is not a folder: %s" % usb)
 
-    if method == "1":
+    if method in ("1", "2"):
         psr20 = int(a.psr20 if a.psr20 is not None else ("1" if a.yes else ask("Region value for the helper (0-7)", "1")))
         if not 0 <= psr20 <= 7:
             return fail("value %d is not allowed: use 0-7. 255 blanks the player; never go above 7." % psr20)
         if psr20 == 0:
             print("Warning: 0 is untested on the player.")
-        plan = ("Method 1 (both regions): helper jar, bd_region=3, "
-                "psr20=%d, DVD left alone" % psr20)
+        if method == "1":
+            plan = ("Method 1 (automatic): helper jar with the disc scanner, "
+                    "bd_region=3, psr20=%d, DVD left alone" % psr20)
+        else:
+            plan = ("Method 2 (per-disc value): helper jar without the scanner, "
+                    "bd_region=3, psr20=%d, DVD left alone" % psr20)
     else:
         bd = a.bd or ("1" if a.yes else ask("Blu-ray region: 1 = A, 2 = B, 4 = C", "1"))
         if bd not in ("1", "2", "4"):
@@ -129,7 +152,7 @@ def main():
             return fail("no BDJ.jar to copy. Build it first:\n"
                         "  cd build && python3 build.py /path/to/PANA_DVD.FRM\n"
                         "or pass --jar /path/to/BDJ.jar")
-        plan = "Method 2 (region switcher): bd_region=%s, DVD=%s" % (bd, "unchanged" if dvd == "skip" else dvd)
+        plan = "Method 3 (region switcher): bd_region=%s, DVD=%s" % (bd, "unchanged" if dvd == "skip" else dvd)
 
     existing = [n for n in ("BDJ_DEBUG", "BDJ.jar", "run.sh", "bd_region.txt") if os.path.exists(os.path.join(usb, n))]
     print("\nTarget: " + usb)
@@ -142,8 +165,10 @@ def main():
     try:
         if method == "1":
             write_method1(usb, psr20)
+        elif method == "2":
+            write_method2(usb, psr20)
         else:
-            write_method2(usb, jar, bd, dvd)
+            write_method3(usb, jar, bd, dvd)
     except RuntimeError as e:
         return fail(str(e))
 
@@ -151,10 +176,11 @@ def main():
     for n in sorted(os.listdir(usb)):
         p = os.path.join(usb, n)
         if os.path.isfile(p) and n in ("BDJ_DEBUG", "BDJ.jar", "run.sh", "bd_region.txt",
-                                       "psr20_value.txt", "dvd_region.txt", "diag.sh", "USB-README.txt"):
+                                       "psr20_value.txt", "dvd_region.txt", "diag.sh",
+                                       "USB-README.txt", "auto_scan.txt", "auto_enable.txt"):
             print("  %-16s %8d bytes" % (n, os.path.getsize(p)))
     print("\nNext steps:")
-    if method == "1":
+    if method in ("1", "2"):
         print("  1. Unplug the player, insert the stick, power on. If the USB media menu")
         print("     appears, press Return.")
         print("  2. Wait for the home screen plus ~15 s, then insert a playable Blu-ray")
@@ -164,6 +190,11 @@ def main():
         print("  Insert a disc the player starts anyway (A+B, e.g. Chernobyl, or one")
         print("  of the player's own region) first: it sets the region register,")
         print("  then every disc in that session plays.")
+        if method == "1":
+            print("  Discs the scan recognises set their own region; psr20_value.txt")
+            print("  is the fallback (%d)." % psr20)
+        else:
+            print("  Every disc uses the per-disc value (%d)." % psr20)
         print("  Disc menus keep working; the helper restores the player interface.")
     else:
         print("  1. Unplug the player, insert the stick, power on.")

@@ -19,10 +19,10 @@ config and USB trees.
   the region keys and writes the Blu-ray byte (5 assertions).
 - `test_tmo.sh` — extracts the `tmo` helper from `run.sh` and checks piped
   stdin, kill-on-timeout and exit-code passthrough (4 assertions).
-- `test_setup_usb.py` — `make-usb.py`: both stick layouts, the helper jar
-  copied byte-for-byte, custom and refused values, the default method (Method 1
-  unless `--method` is given), missing target and a clean no-input message
-  (7 checks).
+- `test_setup_usb.py` — `make-usb.py`: the PICT pairwise matrix in
+  `setup_usb.pict` (methods 1/2/3, fallback values, jar presence), all three
+  stick layouts with the helper jar copied byte-for-byte, the defaults,
+  missing target and a clean no-input message (6 checks).
 - `testing/inprocess-experiment/tests/test_regionpatch_value.py` — the
   per-disc helper: the value file, the skip when the register already matches,
   the map-permission parser, the candidate acceptance rule, the interface

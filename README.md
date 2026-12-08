@@ -118,29 +118,33 @@ You should see output ending with `Done.` and a SHA-256 hash.
 
 ## Make the USB automatically (optional)
 
-`make-usb.py` asks a couple of questions and writes the stick for either
-method, checking every copied file against the repository by SHA-256:
+`make-usb.py` asks a couple of questions and writes the stick for any of
+the three methods, checking every copied file against the repository by
+SHA-256:
 
 ```sh
 python3 make-usb.py
 ```
 
-- **The builder's Method 1 — the per-disc value (this page's Method 2):**
-  press Return; it asks for the USB path and the region value (default `1`).
-  Read [its rule](#method-2--per-disc-value) first.
-- **The builder's Method 2 — the region switcher (this page's Method 3):**
-  choose `2`; it asks for the Blu-ray region and the DVD region (or `skip`)
-  and copies `usb-files/BDJ.jar` — build it first (common step 2), or pass
-  `--jar /path/to/BDJ.jar`.
+- **Method 1 (recommended):** press Return; it asks for the USB path and the
+  fallback region value (default `1`) and writes the automatic stick: the
+  helper jar, `run.sh`, `bd_region.txt` set to `3`, `psr20_value.txt` and
+  the two auto flags, with `dvd_region.txt` left empty.
+- **Method 2:** choose `2`; it writes the same jar without the auto flags,
+  so every disc uses the value you give (default `1`).
+- **Method 3:** choose `3`; it asks for the Blu-ray region and the DVD
+  region (or `skip`) and copies `usb-files/BDJ.jar` — build it first
+  (common step 2), or pass `--jar /path/to/BDJ.jar`.
 
-It never deletes anything, and it only overwrites existing files after you
-confirm — `--yes` skips that prompt for scripted use, and picks the per-disc
-stick (this page's Method 2) unless you pass `--method`:
-`python3 make-usb.py --usb /Volumes/USB --yes` (the per-disc stick) or
-`--method 2 --bd 2 --dvd skip --yes` (the region-switcher stick).
+It only touches its own files — it removes the two auto flags when a
+Method 2 stick replaces a Method 1 one — and it only overwrites existing
+files after you confirm — `--yes` skips that prompt for scripted use and
+picks Method 1 unless you pass `--method`:
+`python3 make-usb.py --usb /Volumes/USB --yes` (the automatic stick) or
+`--method 3 --bd 2 --dvd skip --yes` (the region-switcher stick).
 
-This needs Python 3, which the per-disc stick does not otherwise require —
-the manual copy in its setup section does the same thing.
+This needs Python 3, which the helper sticks do not otherwise require —
+the manual copy in each method's setup section does the same thing.
 
 **[Back to contents](#contents)**
 
@@ -174,6 +178,13 @@ becomes `BDJ.jar` on the stick, because the player only loads that name.
 | `auto_scan.txt` | `usb-files/auto_scan.txt` (empty) | starts the scan |
 | `auto_enable.txt` | `usb-files/auto_enable.txt` (empty) | allows the region set |
 | `psr20_value.txt` | `usb-files/psr20_value.txt` — **optional** | the fallback region (1/2/4) for discs the scan doesn't recognise; omit the file for scan-only |
+| `bd_region.txt` | `usb-files/bd_region.txt` | **edit line 1**: the shipped `1` → `3` |
+| `dvd_region.txt` | `usb-files/dvd_region.txt` | **empty the file** (the shipped `1` would set the DVD region to US) |
+
+Do not remove `bd_region.txt` or `dvd_region.txt`: the helper also runs
+`run.sh`, and without the region file the run falls back to writing `1`,
+which closes the `3` gate after the next power cycle; without the DVD file
+it would set the DVD region to US.
 
 The stick's root then looks like this:
 
@@ -182,6 +193,8 @@ The stick's root then looks like this:
     BDJ_DEBUG
     auto_scan.txt
     auto_enable.txt
+    bd_region.txt     (line 1 is 3)
+    dvd_region.txt    (empty)
     psr20_value.txt   (optional)
 
 The jar ships prebuilt. To rebuild it from source (developers/auditors; needs
@@ -232,7 +245,9 @@ This method does not need the `BDJ.jar` you would build: it uses the helper jar 
 
 Do not remove `bd_region.txt`: the helper also runs `run.sh`, and without that
 file the run falls back to writing `1`, which closes the `3` gate after the
-next power cycle.
+next power cycle. If the stick was used for Method 1 before, also delete
+`auto_scan.txt` and `auto_enable.txt`: with either file present the scan
+starts and the stick behaves like Method 1.
 
 The jar is the same as Method 1's (`usb-files/BDJ-auto.jar`; source
 `testing/inprocess-experiment/AutoRegionPatch.java`), built from the
@@ -760,7 +775,7 @@ sh tests/test_eeprom_pairwise.sh         # DVD EEPROM guards
 sh tests/test_us_portability.sh          # bash -n portability
 sh tests/test_tmo.sh                     # timeout wrapper fallback
 
-python3 tests/test_setup_usb.py          # make-usb.py: both layouts, default method, refusals
+python3 tests/test_setup_usb.py          # make-usb.py: PICT matrix, all three layouts, refusals
 python3 tests/test_build_py.py           # build/build.py: patch, exec, jar
 python3 tests/test_downgrade_class.py    # downgrade_class.py: class 48
 python3 tests/test_build_inprocess.py    # probe injection: static go()
