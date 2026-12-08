@@ -803,6 +803,12 @@ What the player actually does with these values — including why `7` falls back
 
 ## Changelog
 
+**v1.19 (8 Dec 2026)** — the USB builder now writes the stick each method documents.
+
+- **Method numbering aligned.** `make-usb.py --method 1` builds the automatic stick: `BDJ-auto.jar`, `run.sh`, `auto_scan.txt`, `auto_enable.txt`, `psr20_value.txt` and `bd_region.txt` set to `3`, with `dvd_region.txt` empty. `--method 2` builds the per-disc value stick (same jar, no auto flags, and it removes stale flags when a Method 1 stick is rebuilt as Method 2). `--method 3` is the region switcher. `--yes` without `--method` picks Method 1.
+- **The Method 1 file table was missing two required files:** `bd_region.txt` (line 1 must be `3`, or `run.sh` writes `1` and closes the gate) and an empty `dvd_region.txt` (otherwise the DVD region is set to US). Both are now listed and written by the builder, and Method 2's section warns to delete leftover auto flags.
+- **Tests.** `tests/test_setup_usb.py` is driven by a PICT pairwise model, `tests/setup_usb.pict` (15 cases: methods, values, refusals, jar presence); both fixes were mutation-proved. No jar changed.
+
 **v1.18 (8 Dec 2026)** — the auto region helper: one setting for every tested disc, with the per-disc value (the old Method 1) folded in.
 
 - **What it does.** The helper scans the playing disc's own BD-J classes at 10 s, finds the region constants the disc's check uses (a `getPSR(20)` comparison or a bitmask test; a single `REGION_x` string as a last resort), sets PSR 20 to one of them, and restores the player's own misc interface so disc menus keep working. Tested on the AU UB450GN: Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (locked A), Before Sunrise Criterion (locked A) and Chernobyl (A+B) all played with the same stick and no settings change. Region C is untested (no disc). Both Criterion discs start very slowly — the screen can stay black for a long time before the menu; wait, do not power-cycle.
