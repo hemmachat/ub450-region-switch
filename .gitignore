@@ -1,6 +1,7 @@
 usb-files/BDJ.jar
 .DS_Store
 analysis/
+graphify-out/
 tests/.targets.*
 __pycache__/
 autoresearch/user-dryrun/

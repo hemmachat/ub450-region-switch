@@ -1,23 +1,43 @@
-USB contents — region switch v5.17
+USB contents — region switch v1.18
 =================================
 
 Factory limitation: the player stores one Blu-ray region code at a time
 (1 = A, 2 = B, 4 = C). A locked disc compares the player's region register
 with its own region. Discs differ in how strictly they check.
 
-TWO WAYS TO USE THIS STICK
+THREE WAYS TO USE THIS STICK
 
-  Per-disc regions (recommended, both A and B): the stick stays in the player
-  and every disc plays in one session. Works since 30 Oct 2026 - see
-  PER-DISC REGION below. One rule: the first disc after a power-on must be
-  one the player starts anyway and that reaches its menu.
+  Automatic (recommended, tested 8 Dec 2026): the stick stays in the player;
+  BDJ.jar (BDJ-auto.jar) reads the playing disc's own region check and sets
+  the player to the region the disc accepts. No per-disc value. Tested:
+  Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (A), Before Sunrise
+  Criterion (A) and Chernobyl (A+B), one stick, no settings change. See
+  AUTOMATIC below. The two Criterion discs start very slowly: the screen can
+  stay black for a long time before the menu or movie - wait, do not
+  power-cycle.
+
+  Per-disc value (folded in): the same jar uses psr20_value.txt (1/2/4) when
+  the scanner does not recognise a disc. See PER-DISC REGION below.
 
   Region switch (simple): set bd_region.txt to 1, 2 or 4, run this stick
   once, then unplug the player at the wall and remove the stick. The player
   keeps that region and needs no stick while watching.
 
-PER-DISC REGION (both regions, stick stays in)
-----------------------------------------------
+AUTOMATIC (both regions, stick stays in)
+----------------------------------------
+Stick files: BDJ.jar = BDJ-auto.jar, run.sh, BDJ_DEBUG, auto_scan.txt and
+auto_enable.txt (both empty). The helper scans the disc's BDMV/JAR classes
+about 10 seconds after the disc's Java starts, finds the region constants
+the disc's own check uses, sets PSR 20 to one of them, then restores the
+player's own interface so disc menus keep working. It logs the result to
+auto_region.txt on the stick (MODE=, SET=, RESTORED=).
+
+If the scanner does not recognise a disc, the helper uses the first line of
+psr20_value.txt (default 1). Without auto_scan.txt and without
+psr20_value.txt it only loads and logs MODE=load-only - a safe check.
+
+PER-DISC REGION (Method 1, folded into the auto jar)
+----------------------------------------------------
 With the config byte at 3 the player starts a disc of either region, and
 BDJ.jar sets the region register about 10 seconds after the disc starts to
 the first line of psr20_value.txt. It then puts the player's own interface

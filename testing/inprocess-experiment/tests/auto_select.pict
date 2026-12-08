@@ -1,0 +1,10 @@
+# Candidate selection for the auto helper's adapter restore (8 Dec 2026).
+# passing = candidates that passed candidateOk (vtable 0xc92b20, valid backend).
+# exact   = those whose backend vt is the known real one, 0xc99a30.
+# Rule: one candidate -> restore it; else one or more exact -> restore an exact
+# one (same backend, so any is equivalent); else refuse (fail-safe).
+Passing: 0, 1, 2, 3
+Exact: 0, 1, 2
+
+IF [Passing] = 0 THEN [Exact] = 0;
+IF [Exact] > [Passing] THEN [Passing] = [Exact];

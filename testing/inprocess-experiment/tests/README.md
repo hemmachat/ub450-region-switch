@@ -22,6 +22,17 @@ Exit code 0 = all pass. Needs `clang`, `llvm-objdump` (via xcrun), `javac`,
 | firmware abi | the engine entry points, their UOPs, or the adapter vtable slots moving |
 | jar injection | `go()` missing from `BDJCompilerOption.<clinit>`, or the class no longer version 48 |
 
+`test_auto_region.py` guards the auto region helper separately: the disc
+scanner on the Chernobyl (A+B, `{1,2}`) and Jigsaw (Lionsgate, `{1,2,4}`)
+JARs, `usb-files/BDJ-auto.jar` class 48, no `StringBuilder`/`java.io.File`,
+`go()` injected after `Runtime.exec`, the `auto_scan`/`auto_enable`/
+`auto_region` strings, the `psr20_value.txt` fallback (`FALLBACK=`), the
+`MODE=load-only`/`MODE=enabled` branches and the
+`setPSR`/`copyToNative`/`RESTORED` restore path. `SelectTest` covers the
+restore tie-break (`chooseAdapter`): one candidate; exact-backend candidates
+among several; none — the PICT model is `auto_select.pict` next to it. Run:
+`python3 testing/inprocess-experiment/tests/test_auto_region.py`.
+
 ## PICT model
 
 `probe_model.pict` describes the stub input space: four functions x the
