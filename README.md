@@ -191,14 +191,14 @@ it plays in that session.
 
 This method does not need the `BDJ.jar` you would build: it uses the helper jar that ships in the repository. (Or let [make-usb.py](#make-the-usb-automatically-optional) copy the files for you.)
 
-| File on the stick | Value |
-|---|---|
-| `BDJ_DEBUG` | empty file (from `usb-files/`) |
-| `BDJ.jar` | the helper: copy `usb-files/BDJ-auto.jar` **as `BDJ.jar`** (the player only loads that name; the same jar as Method 1) |
-| `run.sh` | from `usb-files/` |
-| `bd_region.txt` | **edit line 1** from the shipped `1` to `3` |
-| `psr20_value.txt` | ships with `1` (from `usb-files/`); leave it |
-| `dvd_region.txt` | **empty the shipped file** (the shipped one contains `1`, which would set the DVD region to US) |
+| On the stick (exact name) | Copy from | Value / action |
+|---|---|---|
+| `BDJ_DEBUG` | `usb-files/BDJ_DEBUG` (empty) | leave it empty |
+| `BDJ.jar` | `usb-files/BDJ-auto.jar` — **rename it** | the helper (same jar as Method 1) |
+| `run.sh` | `usb-files/run.sh` | — |
+| `bd_region.txt` | `usb-files/bd_region.txt` | **edit line 1**: the shipped `1` → `3` |
+| `psr20_value.txt` | `usb-files/psr20_value.txt` | leave it (`1`) |
+| `dvd_region.txt` | `usb-files/dvd_region.txt` | **empty the file** (the shipped `1` would set the DVD region to US) |
 
 Do not remove `bd_region.txt`: the helper also runs `run.sh`, and without that
 file the run falls back to writing `1`, which closes the `3` gate after the
