@@ -132,20 +132,33 @@ recognises the disc-side check patterns seen so far; an unrecognised disc
 writes what it found to `auto_region.txt` and uses the manual fallback when
 the file is on the stick.
 
-The jar ships: `usb-files/BDJ-auto.jar` — copy it to the stick as `BDJ.jar`
-(setup below). To rebuild it from source (developers/auditors; needs the
-firmware image and a JDK), see `testing/inprocess-experiment/tests/README.md`.
-
 ### Set up the USB (FAT32)
 
-| File | What it is |
-|---|---|
-| `BDJ.jar` | `usb-files/BDJ-auto.jar` |
-| `run.sh` | `usb-files/run.sh` |
-| `BDJ_DEBUG` | empty file (from `usb-files/`); makes the player load `BDJ.jar` |
-| `auto_scan.txt` | empty file (from `usb-files/`); starts the scan thread |
-| `auto_enable.txt` | empty file (from `usb-files/`); lets it set PSR 20 |
-| `psr20_value.txt` | optional; the manual fallback value (1/2/4), used when the scan finds nothing |
+Copy these files from the `usb-files/` folder in the repository to the
+**root** of the stick. One is renamed: the repository's `BDJ-auto.jar`
+becomes `BDJ.jar` on the stick, because the player only loads that name.
+
+| On the stick (exact name) | Copy from | What it is |
+|---|---|---|
+| `BDJ.jar` | `usb-files/BDJ-auto.jar` — **rename it** | the helper |
+| `run.sh` | `usb-files/run.sh` | the tool's script |
+| `BDJ_DEBUG` | `usb-files/BDJ_DEBUG` (empty) | makes the player load `BDJ.jar`; leave it empty |
+| `auto_scan.txt` | `usb-files/auto_scan.txt` (empty) | starts the scan |
+| `auto_enable.txt` | `usb-files/auto_enable.txt` (empty) | allows the region set |
+| `psr20_value.txt` | `usb-files/psr20_value.txt` — **optional** | the fallback region (1/2/4) for discs the scan doesn't recognise; omit the file for scan-only |
+
+The stick's root then looks like this:
+
+    BDJ.jar
+    run.sh
+    BDJ_DEBUG
+    auto_scan.txt
+    auto_enable.txt
+    psr20_value.txt   (optional)
+
+The jar ships prebuilt. To rebuild it from source (developers/auditors; needs
+the firmware image and a JDK), see
+`testing/inprocess-experiment/tests/README.md`.
 
 ### Play
 
