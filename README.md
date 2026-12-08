@@ -35,7 +35,7 @@ There are three ways to use it:
 | **[Method 2 — per-disc value](#method-2--per-disc-value)** (fallback, same jar) | one value (`1`/`2`/`4`) when the scan finds nothing; start with a disc the player can play (A+B or its own region) | stays in the player |
 | **[Method 3 — region switcher](#method-3--region-switcher-no-stick-while-watching)** | sets the player to one region (`1`, `2` or `4`) at a time | only while the tool runs |
 
-All three start by [downloading the repository](#common-setup); building a jar is only needed for Method 3 (`BDJ.jar`) and Method 1 (`BDJ-auto.jar`).
+All three start by [downloading the repository](#common-setup); building a jar is only needed for Method 3 (`BDJ.jar`) — Methods 1 and 2 use `usb-files/BDJ-auto.jar`, which ships in the repository.
 
 ## What you need
 
@@ -77,7 +77,7 @@ Or click **Code → Download ZIP** on the [repository page](https://github.com/h
 Open a terminal (command prompt on Windows), go to the `build/` folder and run:
 
 ```sh
-python3 build.py /path/to/PANA_DVD.FRM
+python3 build/build.py /path/to/PANA_DVD.FRM
 ```
 
 Replace `/path/to/PANA_DVD.FRM` with the actual path to your downloaded firmware file. The script writes `usb-files/BDJ.jar`. Use it in [Method 3](#method-3--region-switcher-no-stick-while-watching); Method 2 uses the helper jar that ships in the repo instead.
@@ -710,7 +710,7 @@ Region codes: the player accepts `1` (A), `2` (B) and `4` (C) as single region c
 - **What it does.** The helper scans the playing disc's own BD-J classes at 10 s, finds the region constants the disc's check uses (a `getPSR(20)` comparison or a bitmask test; a single `REGION_x` string as a last resort), sets PSR 20 to one of them, and restores the player's own misc interface so disc menus keep working. Tested on the AU UB450GN: Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (locked A), Before Sunrise Criterion (locked A) and Chernobyl (A+B) all played with the same stick and no settings change. Region C is untested (no disc). Both Criterion discs start very slowly — the screen can stay black for a long time before the menu; wait, do not power-cycle.
 - **Method 1 is folded in.** When the scanner finds no region it falls back to `psr20_value.txt` (the manual value, default 1), and that file also enables the set; without it and without `auto_scan.txt` the helper only loads and logs `MODE=load-only`.
 - **Restore tie-break.** Wall-E exposed a case with two adapter-shaped objects in memory (`passing=2`): the v5.17 exactly-one rule refused to restore, leaving the fake interface in (menu freeze, blank). The helper now restores the single candidate, or the candidate whose backend vt is the real `0xc99a30` (several exact → any, same backend), and refuses only when none matches. Test-first via `--sel` cases in `test_auto_region.py` (`tests/auto_select.pict`); the test also caught a `StringBuilder` in a new print, which the player's CVM lacks.
-- **Artifacts.** `usb-files/BDJ-auto.jar` (1,309,507 bytes, SHA-256 `a61b5fbfed49463c4f6017ef585cf5814d8e04eaf7acafb746bd431d9319d200`); stick layout and steps in [Method 3](#method-1--automatic-per-disc-region); `usb-files/USB-README.txt` updated.
+- **Artifacts.** `usb-files/BDJ-auto.jar` (1,309,507 bytes, SHA-256 `a61b5fbfed49463c4f6017ef585cf5814d8e04eaf7acafb746bd431d9319d200`); stick layout and steps in [Method 1](#method-1--automatic-per-disc-region); `usb-files/USB-README.txt` updated.
 
 **v5.17 (30 Oct 2026)** — the per-disc helper restores the player's own interface; disc menus keep working.
 
