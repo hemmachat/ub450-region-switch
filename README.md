@@ -206,7 +206,7 @@ This method does not need the `BDJ.jar` you would build: it uses the helper jar 
 | File on the stick | Value |
 |---|---|
 | `BDJ_DEBUG` | empty file (from `usb-files/`) |
-| `BDJ.jar` | the helper: copy `usb-files/BDJ-region-helper.jar` **as `BDJ.jar`** (the player only loads that name) |
+| `BDJ.jar` | the helper: copy `usb-files/BDJ-auto.jar` **as `BDJ.jar`** (the player only loads that name; the same jar as Method 1) |
 | `run.sh` | from `usb-files/` |
 | `bd_region.txt` | **edit line 1** from the shipped `1` to `3` |
 | `psr20_value.txt` | ships with `1` (from `usb-files/`); leave it |
@@ -216,12 +216,12 @@ Do not remove `bd_region.txt`: the helper also runs `run.sh`, and without that
 file the run falls back to writing `1`, which closes the `3` gate after the
 next power cycle.
 
-The helper jar was built from the Australian V127 firmware. Copy the files
-from `usb-files/` to the **root** of the stick. On another model,
-rebuild it from your own firmware with
-`testing/inprocess-experiment/build_inprocess.py` (source:
-`testing/inprocess-experiment/RegionPatch.java`). Why this works, and what `3`
-means, is in `docs/region-bitmask-finding.md`.
+The jar is the same as Method 1's (`usb-files/BDJ-auto.jar`; source
+`testing/inprocess-experiment/AutoRegionPatch.java`), built from the
+Australian V127 firmware. Copy the files from `usb-files/` to the **root**
+of the stick. On another model, rebuild it from your own firmware with
+`testing/inprocess-experiment/build_inprocess.py`. Why this works, and what
+`3` means, is in `docs/region-bitmask-finding.md`.
 
 ### First run (once)
 
