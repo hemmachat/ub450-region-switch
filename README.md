@@ -64,7 +64,7 @@ All three start by [downloading the repository](#common-setup). Only Method 3 ne
 
 > Warning: you need to be comfortable running commands in a terminal (for example, Windows Command Prompt). If you are not, ask someone else to run the steps for you.
 
-**Update your player's firmware first** (Setup → System → Firmware Update). A region change might not survive a future update, so do this before you start.
+**Update your player's firmware first** (Setup → System → Firmware Update, on the player itself). A region change might not survive a future update, so do this before you start. Tested on firmware V127 (Australian UB450GN); other versions are untested. Method 3 uses this same firmware file for its build.
 
 - **DP-UB450 or DP-UB150** (tested on UB450GN, Australia). May also work on UB154, UB159. See "Does this work on other models?" below
 - **A USB drive** (any size, formatted as **FAT32** — most already are; FAT16 also worked on the tested player)
@@ -72,7 +72,7 @@ All three start by [downloading the repository](#common-setup). Only Method 3 ne
 - **A Blu-ray with BD-J that the player can currently play** — same region as its current setting, or a region-free/A+B disc. Most major-studio discs have BD-J. To check on a computer, open the disc and look for a `BDMV/JAR/` folder with one or more `.jar` files (see "How do I check the disc has BD-J?" below). Do not rely on the disc from the other region you want to play. With the region switcher it can stop at the region-error screen before its Java starts, so the script never runs. (With the Method 2 helper loaded, a mismatched disc's Java does start — measured 29 Oct 2026.) If the script does not start, try another playable disc with BD-J.
 Every method needs the items above. **Method 3** (the region switcher) also needs:
 
-- **The firmware update file** (`PANA_DVD.FRM`) — download it from the manufacturer's support site for the UB450 or UB150. You need the file only; do not install the update
+- **The firmware update file** (`PANA_DVD.FRM`) — download it from the manufacturer's support site for the UB450 or UB150. It is the player's own firmware update, not an extra file: the player runs this version, and `build.py` reads the same file on your computer. One download serves both.
 - **Python 3** (pre-installed on Mac and most Linux; [python.org](https://www.python.org/downloads/) for Windows)
 - **unsquashfs** — to extract a file from the firmware:
   - macOS: `brew install squashfs`
