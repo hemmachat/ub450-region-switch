@@ -33,6 +33,29 @@ restore tie-break (`chooseAdapter`): one candidate; exact-backend candidates
 among several; none — the PICT model is `auto_select.pict` next to it. Run:
 `python3 testing/inprocess-experiment/tests/test_auto_region.py`.
 
+## Building the auto helper (developers)
+
+The tested jar ships as `usb-files/BDJ-auto.jar`. Rebuild it only to change
+the code or target another firmware/model. The jar is built on the BD-J
+runtime extracted from the firmware `PANA_DVD.FRM` (the extracted classes in
+`analysis/.bdj-root` are not in the repository), and the rebuild needs a JDK:
+
+    # 1. extract the BD-J classes from the firmware (writes analysis/.bdj-root)
+    python3 testing/inprocess-experiment/build_inprocess.py \
+        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
+        usb-files/BDJ-auto.jar
+
+    # 2. compile the helper against them and rebuild the jar
+    javac --release 8 -cp analysis/.bdj-root/classes -d out \
+        testing/inprocess-experiment/AutoRegionPatch.java
+    python3 testing/inprocess-experiment/downgrade_class.py \
+        out/com/mtk/utils/AutoRegionPatch.class
+    PROBE_NAME=com/mtk/utils/AutoRegionPatch PROBE_METHOD=go \
+        PROBE_FILE=out/com/mtk/utils/AutoRegionPatch.class \
+        python3 testing/inprocess-experiment/build_inprocess.py \
+        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
+        usb-files/BDJ-auto.jar
+
 ## PICT model
 
 `probe_model.pict` describes the stub input space: four functions x the

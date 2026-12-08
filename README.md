@@ -132,34 +132,9 @@ recognises the disc-side check patterns seen so far; an unrecognised disc
 writes what it found to `auto_region.txt` and uses the manual fallback when
 the file is on the stick.
 
-### Build (optional — the jar ships in the repository)
-
-**You do not need a Java compiler or the firmware file to use Method 1.**
-The tested jar is `usb-files/BDJ-auto.jar`; copy it to the stick as `BDJ.jar`
-(see the setup below).
-
-The rest of this section is only for rebuilding it from source (changing the
-code, or another firmware/model). That **does need the firmware image**: the
-helper jar is built on the BD-J runtime extracted from `PANA_DVD.FRM` (the
-extracted classes are not in the repository), and a JDK:
-
-    # 1. extract the BD-J classes from the firmware (writes analysis/.bdj-root)
-    python3 testing/inprocess-experiment/build_inprocess.py \
-        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
-        usb-files/BDJ-auto.jar
-
-    # 2. compile the helper against them and rebuild the jar
-    javac --release 8 -cp analysis/.bdj-root/classes -d out \
-        testing/inprocess-experiment/AutoRegionPatch.java
-    python3 testing/inprocess-experiment/downgrade_class.py \
-        out/com/mtk/utils/AutoRegionPatch.class
-    PROBE_NAME=com/mtk/utils/AutoRegionPatch PROBE_METHOD=go \
-        PROBE_FILE=out/com/mtk/utils/AutoRegionPatch.class \
-        python3 testing/inprocess-experiment/build_inprocess.py \
-        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
-        usb-files/BDJ-auto.jar
-
-Tests: `python3 testing/inprocess-experiment/tests/test_auto_region.py`.
+The jar ships: `usb-files/BDJ-auto.jar` — copy it to the stick as `BDJ.jar`
+(setup below). To rebuild it from source (developers/auditors; needs the
+firmware image and a JDK), see `testing/inprocess-experiment/tests/README.md`.
 
 ### Set up the USB (FAT32)
 
