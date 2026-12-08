@@ -4,37 +4,38 @@ Play Blu-ray and DVD discs from other regions on a DP-UB450, DP-UB150 or
 similar MediaTek-based player. No soldering, no permanent changes, fully
 reversible.
 
-> **Method 1 (recommended, the per-disc helper) works since 30 Oct 2026:** with
-> the USB in, it plays both regions in one session with working menus. Verified
-> on the player: Chernobyl (A+B), Jigsaw (locked A) and The Hurt Locker (locked
-> B) all played in one session. One rule: **the first disc after a boot must be
-> one the player starts and that reaches its menu** — an A+B disc, or any disc
-> from the player's own region (locked is fine). A disc from the other region
-> is refused by its own check before the helper runs. The byte `3` it relies
-> on does not open the player's gate when the stick is out. Discs differ in
-> how strictly they check; `7` is not "all regions". True all-region firmware
-> is not provided by this project.
->
-> **Method 2** sets the player to one region at a time and needs no USB while
-> watching.
->
-> **Method 3 (automatic, experimental — tested 8 Dec 2026):** the auto helper
+> **Method 1 (automatic, recommended — tested 8 Dec 2026):** the auto helper
 > reads the playing disc's own region check and sets the player's region to
 > match. On the tested AU UB450GN, Jigsaw (A), The Hurt Locker (B), Wall-E
 > and Before Sunrise Criterion (A) and Chernobyl (A+B) all played with the
 > same stick and no per-disc value change. A region C disc was not
-> available; untested. It needs one extra build step; see
-> [Method 3](#method-3--automatic-per-disc-region-experimental).
+> available; untested. **The first disc after a boot must be one the player
+> starts and that reaches its menu** — an A+B disc, or any disc from the
+> player's own region (locked is fine); a disc from the other region is
+> refused by its own check before the helper runs. The two Criterion discs
+> start very slowly — wait, do not power-cycle.
+>
+> **Method 2 (the per-disc helper) is folded into the same jar:** when the
+> scanner finds no region it uses psr20_value.txt (1/2/4; default 1). It has
+> worked since 30 Oct 2026 (Chernobyl, Jigsaw and The Hurt Locker in one
+> session).
+>
+> **Method 3** sets the player to one region at a time and needs no USB while
+> watching.
+>
+> The byte `3` the helper relies on does not open the player's gate when the
+> stick is out. Discs differ in how strictly they check; `7` is not "all
+> regions". True all-region firmware is not provided by this project.
 
 There are three ways to use it:
 
 | Method | What it does | USB while watching |
 |---|---|---|
-| **[Method 1 — play both regions](#method-1--play-both-regions)** (recommended) | one value (`1`) plays the tested locked A and B discs; start with a disc the player can play (A+B or its own region) | stays in the player |
-| **[Method 2 — region switcher](#method-2--region-switcher-no-stick-while-watching)** | sets the player to one region (`1`, `2` or `4`) at a time | only while the tool runs |
-| **[Method 3 — automatic per-disc region](#method-3--automatic-per-disc-region-experimental)** (experimental) | reads each disc's own region check and sets the player to it; tested A and B | stays in the player |
+| **[Method 1 — automatic per-disc region](#method-1--automatic-per-disc-region)** (recommended) | reads each disc's own region check and sets the player to it; tested A, B and A+B discs | stays in the player |
+| **[Method 2 — per-disc value](#method-2--per-disc-value)** (fallback, same jar) | one value (`1`/`2`/`4`) when the scan finds nothing; start with a disc the player can play (A+B or its own region) | stays in the player |
+| **[Method 3 — region switcher](#method-3--region-switcher-no-stick-while-watching)** | sets the player to one region (`1`, `2` or `4`) at a time | only while the tool runs |
 
-All three start by [downloading the repository](#common-setup); building a jar is only needed for Method 2 (`BDJ.jar`) and Method 3 (`BDJ-auto.jar`).
+All three start by [downloading the repository](#common-setup); building a jar is only needed for Method 3 (`BDJ.jar`) and Method 1 (`BDJ-auto.jar`).
 
 ## What you need
 
@@ -45,8 +46,8 @@ All three start by [downloading the repository](#common-setup); building a jar i
 - **DP-UB450 or DP-UB150** (tested on UB450GN, Australia). May also work on UB154, UB159. See "Does this work on other models?" below
 - **A USB drive** (any size, formatted as **FAT32** — most already are; FAT16 also worked on the tested player)
 - **A computer** (Mac, Windows with WSL, or Linux)
-- **A Blu-ray disc with BD-J that the player can currently play** — same region as its current setting, or a region-free/A+B disc. Most major-studio discs have BD-J; to check on a computer, open the disc and look for a `BDMV/JAR/` folder containing one or more `.jar` files (see "How do I check the disc has BD-J?" below). Do not rely on the disc from the other region you want to play: with the region switcher it can stop at the region-error screen before its Java starts, so the script never runs. (With the Method 1 helper loaded, a mismatched disc's Java does start — measured 29 Oct 2026.) If the script does not start, try another playable disc with BD-J.
-Everything above is needed for both methods. **Method 2 only** also needs:
+- **A Blu-ray disc with BD-J that the player can currently play** — same region as its current setting, or a region-free/A+B disc. Most major-studio discs have BD-J; to check on a computer, open the disc and look for a `BDMV/JAR/` folder containing one or more `.jar` files (see "How do I check the disc has BD-J?" below). Do not rely on the disc from the other region you want to play: with the region switcher it can stop at the region-error screen before its Java starts, so the script never runs. (With the Method 2 helper loaded, a mismatched disc's Java does start — measured 29 Oct 2026.) If the script does not start, try another playable disc with BD-J.
+Everything above is needed for all three methods. **Method 3** (the region switcher) also needs:
 
 - **The firmware update file** (`PANA_DVD.FRM`) — download it from the manufacturer's support site for the UB450 or UB150. You need the file, not to install the update
 - **Python 3** (pre-installed on Mac and most Linux; [python.org](https://www.python.org/downloads/) for Windows)
@@ -57,9 +58,9 @@ Everything above is needed for both methods. **Method 2 only** also needs:
 
 ## Common setup
 
-**Step 1 (download) is needed for both methods. Step 2 (build) is only needed
-for Method 2** — Method 1 uses the helper jar that ships in the repository, so
-it needs no firmware file, no Python and no `unsquashfs`.
+**Step 1 (download) is needed for all three methods. Step 2 (build) is only
+needed for Method 3** — Methods 1 and 2 use the jars that ship in the
+repository, so they need no firmware file, no Python and no `unsquashfs`.
 
 ### 1. Download
 
@@ -71,7 +72,7 @@ git clone https://github.com/hemmachat/ub450-region-switch.git
 
 Or click **Code → Download ZIP** on the [repository page](https://github.com/hemmachat/ub450-region-switch) and unzip it.
 
-### 2. Build BDJ.jar (Method 2 only)
+### 2. Build BDJ.jar (Method 3 only)
 
 Open a terminal (command prompt on Windows), go to the `build/` folder and run:
 
@@ -79,7 +80,7 @@ Open a terminal (command prompt on Windows), go to the `build/` folder and run:
 python3 build.py /path/to/PANA_DVD.FRM
 ```
 
-Replace `/path/to/PANA_DVD.FRM` with the actual path to your downloaded firmware file. The script writes `usb-files/BDJ.jar`. Use it in [Method 2](#method-2--region-switcher-no-stick-while-watching); Method 1 uses the helper jar that ships in the repo instead.
+Replace `/path/to/PANA_DVD.FRM` with the actual path to your downloaded firmware file. The script writes `usb-files/BDJ.jar`. Use it in [Method 3](#method-3--region-switcher-no-stick-while-watching); Method 2 uses the helper jar that ships in the repo instead.
 
 The script will:
 1. Extract the player's boot classes from the firmware
@@ -98,23 +99,81 @@ method, checking every copied file against the repository by SHA-256:
 python3 make-usb.py
 ```
 
-- **Method 1 (recommended, the default):** press Return; it asks for the USB
-  path and the region value (default `1`). Read
-  [its rule](#method-1--play-both-regions) first.
-- **Method 2:** choose `2`; it asks for the Blu-ray region and the DVD region
-  (or `skip`) and copies `usb-files/BDJ.jar` — build it first (common step 2),
-  or pass `--jar /path/to/BDJ.jar`.
+- **The builder's Method 1 — the per-disc value (this page's Method 2):**
+  press Return; it asks for the USB path and the region value (default `1`).
+  Read [its rule](#method-2--per-disc-value) first.
+- **The builder's Method 2 — the region switcher (this page's Method 3):**
+  choose `2`; it asks for the Blu-ray region and the DVD region (or `skip`)
+  and copies `usb-files/BDJ.jar` — build it first (common step 2), or pass
+  `--jar /path/to/BDJ.jar`.
 
 It never deletes anything, and it only overwrites existing files after you
-confirm — `--yes` skips that prompt for scripted use, and picks Method 1
-unless you pass `--method`:
-`python3 make-usb.py --usb /Volumes/USB --yes` (Method 1) or
-`--method 2 --bd 2 --dvd skip --yes` (Method 2).
+confirm — `--yes` skips that prompt for scripted use, and picks the per-disc
+stick (this page's Method 2) unless you pass `--method`:
+`python3 make-usb.py --usb /Volumes/USB --yes` (the per-disc stick) or
+`--method 2 --bd 2 --dvd skip --yes` (the region-switcher stick).
 
-This needs Python 3, which Method 1 does not otherwise require — the manual
-copy in its setup section does the same thing.
+This needs Python 3, which the per-disc stick does not otherwise require —
+the manual copy in its setup section does the same thing.
 
-## Method 1 — play both regions
+## Method 1 — automatic per-disc region
+
+The auto helper reads the playing disc's own BD-J classes, finds the region
+check it uses, sets the player's PSR 20 to that region, and restores the
+player interface. Method 2 is folded in: when the scanner finds no region it
+falls back to `psr20_value.txt` (the manual value, default 1), and that file
+also enables the set. **Tested 8 Dec 2026 on the AU DP-UB450GN:** Jigsaw (A),
+The Hurt Locker (B), Wall-E Criterion (locked A), Before Sunrise Criterion
+(locked A) and Chernobyl (A+B) played with the same stick and no settings
+change. Both Criterion discs have a very slow BD-J start: the screen can
+stay black for a long while before the menu or movie — wait, do not
+power-cycle. A region C disc was not available; untested. The scanner
+recognises the disc-side check patterns seen so far; an unrecognised disc
+writes what it found to `auto_region.txt` and uses the manual fallback when
+the file is on the stick.
+
+### Build (from the repository)
+
+Needs the same extracted BD-J classes and firmware image as the in-process
+tools in this repository:
+
+    javac --release 8 -cp analysis/.bdj-root/classes -d out \
+        testing/inprocess-experiment/AutoRegionPatch.java
+    python3 testing/inprocess-experiment/downgrade_class.py \
+        out/com/mtk/utils/AutoRegionPatch.class
+    PROBE_NAME=com/mtk/utils/AutoRegionPatch PROBE_METHOD=go \
+        PROBE_FILE=out/com/mtk/utils/AutoRegionPatch.class \
+        python3 testing/inprocess-experiment/build_inprocess.py \
+        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
+        usb-files/BDJ-auto.jar
+
+Tests: `python3 testing/inprocess-experiment/tests/test_auto_region.py`.
+
+### Set up the USB (FAT32)
+
+| File | What it is |
+|---|---|
+| `BDJ.jar` | `usb-files/BDJ-auto.jar` |
+| `run.sh` | `usb-files/run.sh` |
+| `BDJ_DEBUG` | empty file; makes the player load `BDJ.jar` |
+| `auto_scan.txt` | empty; starts the scan thread |
+| `auto_enable.txt` | empty; lets it set PSR 20 |
+| `psr20_value.txt` | optional; the manual fallback value (1/2/4), used when the scan finds nothing |
+
+### Play
+
+1. Insert the stick and the disc.
+2. **First disc after a boot** must be one the player starts: A+B or the
+   player's own region. The helper loads about 10 s after the BD-J start.
+3. Then play any region. The helper writes `auto_region.txt` on the stick
+   (`MODE=enabled`, `SET=…`, `RESTORED=…`).
+4. Without `auto_scan.txt` the helper uses `psr20_value.txt` if present;
+   with neither it only loads and logs `MODE=load-only` — a safe check that
+   the class runs.
+
+The player's config gate stays at 3; nothing persistent is written.
+
+## Method 2 — per-disc value
 
 > **Works since 30 Oct 2026.** The helper sets the region register and then
 > puts the player's own interface back, so disc menus keep working (see
@@ -252,7 +311,7 @@ For the tested discs, `1` needs no change at all.
 - The USB must stay in the player while watching. Without it the player uses
   its own region (B on the Australian unit) and locked A discs are blocked.
 - The helper only runs for Blu-ray discs that have BD-J. DVDs are not affected
-  — their region comes from the tool run in Method 2 (plus, on some units, the
+  — their region comes from the tool run in Method 3 (plus, on some units, the
   EEPROM copy).
 - A locked B disc that checks strictly needs `2`, which then locks out region
   A discs.
@@ -270,7 +329,7 @@ the restore (`restored=`, `get20 real=`). If a disc is refused or the screen sta
 that file plus your `psr20_value.txt` is what to send (see
 [Something not working?](#something-not-working-send-us-these-files)).
 
-## Method 2 — region switcher (no stick while watching)
+## Method 3 — region switcher (no stick while watching)
 
 This sets the player's own Blu-ray region to one value and keeps it. The stick
 is only needed while the tool runs; remove it for playback. One region at a
@@ -381,14 +440,14 @@ Tested on a DP-UB450GN (Australia, firmware V127), 26-29 Oct 2026: Jigsaw
 (locked A) plays with `1`; The Hurt Locker (locked B) plays with `2` (and with
 `7`, which the player treats as its own region); Chernobyl (A+B) plays with any
 value. Playing both regions without switching is the idea behind the
-[Method 1](#method-1--play-both-regions).
+[Method 2](#method-2--per-disc-value).
 
 ## How to undo it
 
 If you ever want to go back to your original region:
 
 1. Create an empty file called **`RESTORE`** on the USB drive (next to the other files)
-2. Repeat [Run it](#run-it) in Method 2: unplug the player, plug in the USB, insert a playable Blu-ray with BD-J, wait, unplug it again, remove the USB, then plug it back in and turn it on
+2. Repeat [Run it](#run-it) in Method 3: unplug the player, plug in the USB, insert a playable Blu-ray with BD-J, wait, unplug it again, remove the USB, then plug it back in and turn it on
 
 For the per-disc region helper, undoing is simpler: pull the USB out — with no stick the player uses its own region again.
 
@@ -478,7 +537,7 @@ With the per-disc helper (advanced) a blank screen right after a disc starts mea
 
 ### The disc menu appears but the remote does nothing
 
-This was the per-disc helper's bug until 30 Oct 2026: it replaced the player's interface object and left it replaced, so the disc's Java lost its key handling (Jigsaw: top menu shown, Home worked, no other key did anything). The helper now puts the player's own interface back right after setting the region — see [the fix](#method-1--play-both-regions) in Method 1.
+This was the per-disc helper's bug until 30 Oct 2026: it replaced the player's interface object and left it replaced, so the disc's Java lost its key handling (Jigsaw: top menu shown, Home worked, no other key did anything). The helper now puts the player's own interface back right after setting the region — see [the fix](#method-2--per-disc-value) in Method 2.
 
 If it still happens, the helper did not load: check `patch_result.txt` on the stick for a `restored=` line. If it is missing, the run did not load at all — power-cycle with the stick in, wait for the home screen plus about 15 seconds, then insert the disc again.
 
@@ -495,13 +554,13 @@ No Blu-ray drive? If you have a disc image or backup folder, MakeMKV or any Blu-
 
 It depends which method you use:
 
-- **Method 2 (region switcher):** remove the stick after the run.
+- **Method 3 (region switcher):** remove the stick after the run.
   The script only has to run once per region change, and `BDJ_DEBUG` changes
   how the player loads disc software.
-- **Method 1:** yes, the stick must **stay in the player**, because the
+- **Method 2:** yes, the stick must **stay in the player**, because the
   helper runs when each disc starts. A disc's menu keeps working: the helper
   restores the player's own interface right after setting the region (see
-  [Method 1](#method-1--play-both-regions)).
+  [Method 2](#method-2--per-disc-value)).
 
 If a disc ever shows a blank screen, remove the USB and power-cycle the player;
 with no stick the player behaves normally.
@@ -563,13 +622,13 @@ DVD uses one region number (0–6); `0` is the region-free value. This is **not 
 
 ### Can the player be made region-free (play A and B at the same time)?
 
-**Yes, with [Method 1](#method-1--play-both-regions), since 30 Oct 2026.**
+**Yes, with [Method 2](#method-2--per-disc-value), since 30 Oct 2026.**
 With the helper set to `1`, the tested locked A disc, the tested locked B disc
 and an A+B disc all played with working menus in one session. The first disc
 after a boot must be one the player starts anyway (A+B, or any disc of its own region — locked is fine);
 every disc after it plays. The helper sets the region register and then puts
 the player's own interface back — leaving that replacement in place is what
-used to leave disc menus dead (Jigsaw, 29 Oct 2026). Method 2 (set the
+used to leave disc menus dead (Jigsaw, 29 Oct 2026). Method 3 (set the
 player's own region, no stick) is still the simpler route for one region.
 
 That is not a universal guarantee either. Discs check the region differently:
@@ -601,63 +660,6 @@ The `build/build.py` script does everything:
 It requires Python 3 and `unsquashfs`. If you already have `BDJ.czf` extracted, you can pass it directly instead of the firmware file.
 
 No proprietary code is included in this repository. The build script operates on files you obtain from your own player's firmware.
-
-## Method 3 — automatic per-disc region (experimental)
-
-The auto helper reads the playing disc's own BD-J classes, finds the region
-check it uses, sets the player's PSR 20 to that region, and restores the
-player interface. Method 1 is folded in: when the scanner finds no region it
-falls back to `psr20_value.txt` (the manual value, default 1), and that file
-also enables the set. **Tested 8 Dec 2026 on the AU DP-UB450GN:** Jigsaw (A),
-The Hurt Locker (B), Wall-E Criterion (locked A), Before Sunrise Criterion
-(locked A) and Chernobyl (A+B) played with the same stick and no settings
-change. Both Criterion discs have a very slow BD-J start: the screen can
-stay black for a long while before the menu or movie — wait, do not
-power-cycle. A region C disc was not available; untested. The scanner
-recognises the disc-side check patterns seen so far; an unrecognised disc
-writes what it found to `auto_region.txt` and uses the manual fallback when
-the file is on the stick.
-
-### Build (from the repository)
-
-Needs the same extracted BD-J classes and firmware image as the in-process
-tools in this repository:
-
-    javac --release 8 -cp analysis/.bdj-root/classes -d out \
-        testing/inprocess-experiment/AutoRegionPatch.java
-    python3 testing/inprocess-experiment/downgrade_class.py \
-        out/com/mtk/utils/AutoRegionPatch.class
-    PROBE_NAME=com/mtk/utils/AutoRegionPatch PROBE_METHOD=go \
-        PROBE_FILE=out/com/mtk/utils/AutoRegionPatch.class \
-        python3 testing/inprocess-experiment/build_inprocess.py \
-        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
-        usb-files/BDJ-auto.jar
-
-Tests: `python3 testing/inprocess-experiment/tests/test_auto_region.py`.
-
-### Set up the USB (FAT32)
-
-| File | What it is |
-|---|---|
-| `BDJ.jar` | `usb-files/BDJ-auto.jar` |
-| `run.sh` | `usb-files/run.sh` |
-| `BDJ_DEBUG` | empty file; makes the player load `BDJ.jar` |
-| `auto_scan.txt` | empty; starts the scan thread |
-| `auto_enable.txt` | empty; lets it set PSR 20 |
-| `psr20_value.txt` | optional; the manual fallback value (1/2/4), used when the scan finds nothing |
-
-### Play
-
-1. Insert the stick and the disc.
-2. **First disc after a boot** must be one the player starts: A+B or the
-   player's own region. The helper loads about 10 s after the BD-J start.
-3. Then play any region. The helper writes `auto_region.txt` on the stick
-   (`MODE=enabled`, `SET=…`, `RESTORED=…`).
-4. Without `auto_scan.txt` the helper uses `psr20_value.txt` if present;
-   with neither it only loads and logs `MODE=load-only` — a safe check that
-   the class runs.
-
-The player's config gate stays at 3; nothing persistent is written.
 
 ## Tests
 
@@ -691,12 +693,12 @@ Region codes: the player accepts `1` (A), `2` (B) and `4` (C) as single region c
 
 ## Changelog
 
-**v1.18 (8 Dec 2026)** — the auto region helper: one setting for every tested disc, with Method 1 folded in.
+**v1.18 (8 Dec 2026)** — the auto region helper: one setting for every tested disc, with the per-disc value (the old Method 1) folded in.
 
 - **What it does.** The helper scans the playing disc's own BD-J classes at 10 s, finds the region constants the disc's check uses (a `getPSR(20)` comparison or a bitmask test; a single `REGION_x` string as a last resort), sets PSR 20 to one of them, and restores the player's own misc interface so disc menus keep working. Tested on the AU UB450GN: Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (locked A), Before Sunrise Criterion (locked A) and Chernobyl (A+B) all played with the same stick and no settings change. Region C is untested (no disc). Both Criterion discs start very slowly — the screen can stay black for a long time before the menu; wait, do not power-cycle.
 - **Method 1 is folded in.** When the scanner finds no region it falls back to `psr20_value.txt` (the manual value, default 1), and that file also enables the set; without it and without `auto_scan.txt` the helper only loads and logs `MODE=load-only`.
 - **Restore tie-break.** Wall-E exposed a case with two adapter-shaped objects in memory (`passing=2`): the v5.17 exactly-one rule refused to restore, leaving the fake interface in (menu freeze, blank). The helper now restores the single candidate, or the candidate whose backend vt is the real `0xc99a30` (several exact → any, same backend), and refuses only when none matches. Test-first via `--sel` cases in `test_auto_region.py` (`tests/auto_select.pict`); the test also caught a `StringBuilder` in a new print, which the player's CVM lacks.
-- **Artifacts.** `usb-files/BDJ-auto.jar` (1,309,507 bytes, SHA-256 `a61b5fbfed49463c4f6017ef585cf5814d8e04eaf7acafb746bd431d9319d200`); stick layout and steps in [Method 3](#method-3--automatic-per-disc-region-experimental); `usb-files/USB-README.txt` updated.
+- **Artifacts.** `usb-files/BDJ-auto.jar` (1,309,507 bytes, SHA-256 `a61b5fbfed49463c4f6017ef585cf5814d8e04eaf7acafb746bd431d9319d200`); stick layout and steps in [Method 3](#method-1--automatic-per-disc-region); `usb-files/USB-README.txt` updated.
 
 **v5.17 (30 Oct 2026)** — the per-disc helper restores the player's own interface; disc menus keep working.
 

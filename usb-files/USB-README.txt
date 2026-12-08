@@ -36,7 +36,7 @@ If the scanner does not recognise a disc, the helper uses the first line of
 psr20_value.txt (default 1). Without auto_scan.txt and without
 psr20_value.txt it only loads and logs MODE=load-only - a safe check.
 
-PER-DISC REGION (Method 1, folded into the auto jar)
+PER-DISC REGION (Method 2, folded into the auto jar)
 ----------------------------------------------------
 With the config byte at 3 the player starts a disc of either region, and
 BDJ.jar sets the region register about 10 seconds after the disc starts to
