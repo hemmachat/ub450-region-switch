@@ -53,7 +53,7 @@ All three start by [downloading the repository](#common-setup); building a jar i
 - [How it works](#how-it-works)
 - [Building from source](#building-from-source)
 - [Tests](#tests)
-- [Credits](#credits)
+- [Sources and references](#sources-and-references)
 - [Changelog](#changelog)
 - [License](#license)
 
@@ -352,7 +352,7 @@ For the tested discs, `1` needs no change at all.
   first seconds, before the helper runs; after the register is set, every disc
   in that session plays.
 
-The helper writes **`patch_result.txt`** on the stick each time a disc's Java starts,
+The helper writes **`auto_region.txt`** on the stick each time a disc's Java starts (`patch_result.txt` on the older v5.17 helper),
 with the region it read before and after the change (`get20 before=`,
 `value file=`, `get20 after=`), the interface scan (`cand=`, `passing=`) and
 the restore (`restored=`, `get20 real=`). If a disc is refused or the screen stays blank,
@@ -522,8 +522,8 @@ Then add the one that matches what happened:
 | The region went back to the old value after a power-off | The files from the run **before** and the run **after** the power-off, renamed `log-1.txt`, `log-2.txt`, … so they do not overwrite each other. The second run's `Before:` line is the answer. |
 | The values look wrong from the start | `.config_backup.txt`, `.bd_backup.bin`, `.dvd_backup.bin`, `.bd_offset.txt`, `.dvd_offset.txt` — saved on the **first** run only, so they hold the values from before the tool wrote anything. |
 | A DVD region does not stick, or you used `DVD_EEPROM` | `.eeprom_dvd_backup.bin`, `.eeprom_device.txt` (if present) and the `diag_output/` folder. |
-| The per-disc helper refuses a disc | `patch_result.txt` (written on the stick each time a disc's Java starts), plus the current `bd_region.txt` and `psr20_value.txt`. |
-| The disc menu shows but the remote does nothing (per-disc helper) | `patch_result.txt`, `psr20_value.txt` and `bd_region.txt`. The fixed helper logs `restored=` and `get20 real=`; if the file has no `restored=` line, the helper did not find the player's interface object — send the file. A first disc that is region-locked is refused before the helper runs: insert a playable disc first. |
+| The helper refuses a disc | `auto_region.txt` (written on the stick each time a disc's Java starts; `patch_result.txt` on the older v5.17 helper), plus the current `bd_region.txt` and `psr20_value.txt`. |
+| The disc menu shows but the remote does nothing (helper) | `auto_region.txt` (or `patch_result.txt` on the old helper), `psr20_value.txt` and `bd_region.txt`. The fixed helper logs `RESTORED=`; if the file has no restore line, the helper did not find the player's interface object — send the file. A first disc that is region-locked is refused before the helper runs: insert a playable disc first. |
 | Nothing above explains it | The `diag_output/` folder — see below. |
 
 **`diag_output/`** is a deeper read-only check. `run.sh` runs `diag.sh`
@@ -610,13 +610,13 @@ Use whichever USB port your player has. The UB450 has one on the front; other mo
 
 The disc's menu software is loading from the USB. Wait 30–60 seconds. If it stays blank for more than 2 minutes, remove the USB, unplug the player, plug it back in and turn it on.
 
-With the per-disc helper (advanced) a blank screen right after a disc starts means the helper upset the player: remove the USB, power-cycle, and insert the disc again without the stick. The film should play in the player's own region.
+With the helper (Methods 1/2) a blank screen right after a disc starts can also be a very slow disc menu: the two Criterion discs tested stay black for a long while before the menu — wait before power-cycling. If it never comes back, remove the USB, power-cycle, and insert the disc again without the stick. The film should play in the player's own region.
 
 ### The disc menu appears but the remote does nothing
 
-This was the per-disc helper's bug until 30 Oct 2026: it replaced the player's interface object and left it replaced, so the disc's Java lost its key handling (Jigsaw: top menu shown, Home worked, no other key did anything). The helper now puts the player's own interface back right after setting the region — see [the fix](#method-2--per-disc-value) in Method 2.
+This was the helper's bug until 30 Oct 2026: it replaced the player's interface object and left it replaced, so the disc's Java lost its key handling (Jigsaw: top menu shown, Home worked, no other key did anything). The helper now puts the player's own interface back right after setting the region — see [the fix](#method-2--per-disc-value) in Method 2.
 
-If it still happens, the helper did not load: check `patch_result.txt` on the stick for a `restored=` line. If it is missing, the run did not load at all — power-cycle with the stick in, wait for the home screen plus about 15 seconds, then insert the disc again.
+If it still happens, the helper did not load: check `auto_region.txt` on the stick for a `MODE=enabled` and `RESTORED=` line (`patch_result.txt` on the older v5.17 helper). If it is missing, the run did not load at all — power-cycle with the stick in, wait for the home screen plus about 15 seconds, then insert the disc again.
 
 ### How do I check the disc has BD-J?
 
@@ -634,10 +634,10 @@ It depends which method you use:
 - **Method 3 (region switcher):** remove the stick after the run.
   The script only has to run once per region change, and `BDJ_DEBUG` changes
   how the player loads disc software.
-- **Method 2:** yes, the stick must **stay in the player**, because the
-  helper runs when each disc starts. A disc's menu keeps working: the helper
-  restores the player's own interface right after setting the region (see
-  [Method 2](#method-2--per-disc-value)).
+- **Methods 1 and 2 (the helper):** yes, the stick must **stay in the
+  player**, because the helper runs when each disc starts. A disc's menu
+  keeps working: the helper restores the player's own interface right after
+  setting the region (see [Method 1](#method-1--automatic-per-disc-region)).
 
 If a disc ever shows a blank screen, remove the USB and power-cycle the player;
 with no stick the player behaves normally.
@@ -656,8 +656,8 @@ v5.7 and later log `Config write VERIFIED` when the new value is in the config f
 
 ### Can this make my player region-free?
 
-On the tested player, the per-disc helper at value `1` plays the tested
-locked A disc and the tested locked B disc in the same session — see
+On the tested player, the automatic helper (Method 1) plays the tested
+locked A discs and the tested locked B disc in the same session — see
 [Can the player be made region-free (play A and B at the same time)?](#can-the-player-be-made-region-free-play-a-and-b-at-the-same-time).
 It is not a universal unlock: a disc that checks strictly for its own region
 can still refuse, and true all-region firmware is not provided by this
@@ -675,7 +675,7 @@ If you try it on a different model, please report back by opening an issue.
 
 ### Is this safe? Can it brick my player?
 
-The process changes the region settings in the player's configuration and, only when you add a `DVD_EEPROM` file, the DVD region in the hardware memory. It does not modify the firmware. The original values are backed up to the USB drive, and you can restore them at any time (see "How to undo it"). In the worst case, a factory reset (Setup → System → Default Settings) may restore the original region (not tested on this player).
+Methods 1 and 2 change a register in memory only — the player's stored settings are left alone. Method 3 **does** change the player's stored region: read its warning first; the worst case there is a wrong or interrupted write that can leave the player on the wrong region or unable to start (the backups and `RESTORE` are the recovery, untested on some models). In every case the original values are backed up to the USB drive, and you can restore them (see "How to undo it"). A factory reset (Setup → System → Default Settings) may also restore the original region (not tested on this player). Nothing here modifies the firmware.
 
 The steps switch the player off at the wall on purpose: it stops the player saving its old settings over the new region. That is safe outside a firmware update — just don't do it while the player is installing firmware.
 
@@ -691,7 +691,7 @@ The player side also stops safely: if the region keys are not where the tool exp
 
 ### What about DVDs?
 
-DVD regions are supported as of v5. The player keeps the DVD region in the config file and in a second copy in the hardware EEPROM, and it reads the EEPROM copy at every boot. The script always writes the config file; it writes the EEPROM **only when a `DVD_EEPROM` file (empty) is on the USB**, because the EEPROM step is the only write outside the config file and it has not been verified on real hardware yet. By default the tool sets DVD to region 1 (US); put a `dvd_region.txt` file on the USB to choose 0–6.
+DVD regions are supported (since the v5 series; this release is 1.18). The player keeps the DVD region in the config file and in a second copy in the hardware EEPROM, and it reads the EEPROM copy at every boot. The script always writes the config file; it writes the EEPROM **only when a `DVD_EEPROM` file (empty) is on the USB**, because the EEPROM step is the only write outside the config file and it has not been verified on real hardware yet. By default the tool sets DVD to region 1 (US); put a `dvd_region.txt` file on the USB to choose 0–6.
 
 The EEPROM step also requires that the value in the config file differs from the one you are setting, that exactly one device matches, and that `/proc/mtd` gives a size for every MTD partition it considers. If more than one device matches, it refuses to write and logs `EEPROM write REFUSED`. The matching device is backed up to `.eeprom_dvd_backup.bin` before any write. If you enable `DVD_EEPROM`, check `region_log.txt`: `EEPROM write SUCCEEDED` means it verified, `REFUSED` means it stopped safely. If the DVD region still doesn't stick, send the `diag_output/` folder — with a verified EEPROM write we still need to confirm the correct device on more models. The files to send are listed in [Something not working?](#something-not-working-send-us-these-files).
 
@@ -730,7 +730,7 @@ The player has a BD-Java debug mode that loads boot classes from a USB drive. Th
 1. **Config file write** — writes both DVD and BD regions to the config file. This works on the tested Australian player; on some UK, US and EU units the value does not survive a reboot (under investigation). DVD also needs the EEPROM write below to survive a reboot.
 2. **EEPROM direct write** — writes the DVD region to the hardware EEPROM at offset 0x200, where the firmware reads it at every boot. Off unless a `DVD_EEPROM` file is on the USB; see [What about DVDs?](#what-about-dvds).
 
-The Blu-ray region is set to the value in `bd_region.txt` (1 = A by default), not to "all regions": the player stores any byte, but for values it does not recognise as a region it uses its own region instead. The per-disc helper described above exploits that. With the byte at `3` **and the helper loaded**, the player starts the disc's Java, and the disc's own check compares its region with the player's region register (PSR 20), which the helper sets to `1` — but that check runs in the disc's first seconds, before the helper's patch about 10 seconds after the disc starts. A freshly inserted locked disc is therefore refused (measured 30 Oct 2026 with PSR 20 patched at 10 s and at 90 s); a disc the player starts anyway (A+B, or any disc of its own region — locked is fine) sets the register first, and every disc after it in that session plays. After setting the register the helper puts the player's own interface back, which is what keeps disc menus working. With the stick out, a locked disc is refused before its Java starts (29 Oct 2026). See `docs/region-bitmask-finding.md`. The DVD region defaults to 1 (US) unless overridden by a `dvd_region.txt` file on the USB. The original values are backed up to the USB first. No firmware is modified. No network connection is needed.
+The Blu-ray region is set to the value in `bd_region.txt` (1 = A by default), not to "all regions": the player stores any byte, but for values it does not recognise as a region it uses its own region instead. The helper described above exploits that. With the byte at `3` **and the helper loaded**, the player starts the disc's Java, and the disc's own check compares its region with the player's region register (PSR 20), which the helper sets to `1` — but that check runs in the disc's first seconds, before the helper's patch about 10 seconds after the disc starts. A freshly inserted locked disc is therefore refused (measured 30 Oct 2026 with PSR 20 patched at 10 s and at 90 s); a disc the player starts anyway (A+B, or any disc of its own region — locked is fine) sets the register first, and every disc after it in that session plays. After setting the register the helper puts the player's own interface back, which is what keeps disc menus working. With the stick out, a locked disc is refused before its Java starts (29 Oct 2026). See `docs/region-bitmask-finding.md`. The DVD region defaults to 1 (US) unless overridden by a `dvd_region.txt` file on the USB. The original values are backed up to the USB first. No firmware is modified. No network connection is needed.
 
 **[Back to contents](#contents)**
 
