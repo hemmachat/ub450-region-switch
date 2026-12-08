@@ -7,21 +7,22 @@ with its own region. Discs differ in how strictly they check.
 
 THREE WAYS TO USE THIS STICK
 
-  Automatic (recommended, tested 8 Dec 2026): the stick stays in the player;
-  BDJ.jar (BDJ-auto.jar) reads the playing disc's own region check and sets
-  the player to the region the disc accepts. No per-disc value. Tested:
-  Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (A), Before Sunrise
-  Criterion (A) and Chernobyl (A+B), one stick, no settings change. See
-  AUTOMATIC below. The two Criterion discs start very slowly: the screen can
-  stay black for a long time before the menu or movie - wait, do not
-  power-cycle.
+  Automatic (Method 1, recommended, tested 8 Dec 2026): the stick stays in
+  the player; BDJ.jar (BDJ-auto.jar) reads the playing disc's own region
+  check and sets the player to the region the disc accepts. No per-disc
+  value. Tested: Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (A),
+  Before Sunrise Criterion (A) and Chernobyl (A+B), one stick, no settings
+  change. See AUTOMATIC below. The two Criterion discs start very slowly:
+  the screen can stay black for a long time before the menu or movie - wait,
+  do not power-cycle.
 
-  Per-disc value (folded in): the same jar uses psr20_value.txt (1/2/4) when
-  the scanner does not recognise a disc. See PER-DISC REGION below.
+  Per-disc value (Method 2, folded into the same jar): the same jar uses
+  psr20_value.txt (1/2/4) when the scanner does not recognise a disc. See
+  PER-DISC REGION below.
 
-  Region switch (simple): set bd_region.txt to 1, 2 or 4, run this stick
-  once, then unplug the player at the wall and remove the stick. The player
-  keeps that region and needs no stick while watching.
+  Region switch (Method 3, simple): set bd_region.txt to 1, 2 or 4, run this
+  stick once, then unplug the player at the wall and remove the stick. The
+  player keeps that region and needs no stick while watching.
 
 AUTOMATIC (both regions, stick stays in)
 ----------------------------------------
@@ -38,10 +39,10 @@ psr20_value.txt it only loads and logs MODE=load-only - a safe check.
 
 PER-DISC REGION (Method 2, folded into the auto jar)
 ----------------------------------------------------
-With the config byte at 3 the player starts a disc of either region, and
-BDJ.jar sets the region register about 10 seconds after the disc starts to
-the first line of psr20_value.txt. It then puts the player's own interface
-back, so disc menus keep working.
+With the config byte at 3 the player starts a disc of either region. The
+helper scans the disc about 10 seconds after its Java starts; if the scan
+finds no region it uses the first line of psr20_value.txt. Either way it
+then puts the player's own interface back, so disc menus keep working.
 
 THE ONE RULE: the first disc after a power-on must be one the player starts
 anyway — a region-free / A+B disc, or any disc from the player's own region
@@ -92,10 +93,10 @@ This applies to Blu-ray only. DVDs switch differently:
    run.sh). Wait ~30 s for "Config write VERIFIED".
 3. Unplug the player at the wall, power on, insert the DVD.
 
-BDJ-region-helper.jar
-                    Advanced per-disc helper. Copy it to the stick as
-                    BDJ.jar, replacing the tool's BDJ.jar (only one of the
-                    two can be there at a time). See PER-DISC REGION above.
+BDJ-auto.jar        The current helper (both Method 1 and Method 2). Copy it
+                    to the stick as BDJ.jar; it is the only jar the stick
+                    needs. BDJ-region-helper.jar is the older per-disc-only
+                    jar from v5.17 - do not use it with this guide.
 run.sh              Release script. Writes bd_region.txt to the Blu-ray byte and
                     dvd_region.txt to the DVD byte, verifies, then logs.
 bd_region.txt       First line: 1 = Region A, 2 = Region B, 4 = Region C.
@@ -150,7 +151,9 @@ REGION_FREE_FAILED.txt      Why it stopped (config file not found, BD region
                             is used.
 diag_output/                From diag.sh: diag_log.txt, config file copies,
                             device dumps (*.bin), strace_bdpprog.txt.
-patch_result.txt            From the per-disc helper on each disc start.
+auto_region.txt             From the auto helper on each disc start: MODE=,
+                            SET=, RESTORED= and the detected REGIONS=.
+patch_result.txt            From the old per-disc-only helper (v5.17).
 
 Files starting with a dot are hidden in Finder on a Mac: press Cmd+Shift+.
 To ask for help, send region_log.txt and .config_dump.bin, plus the file that
