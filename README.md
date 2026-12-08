@@ -74,7 +74,7 @@ Or click **Code → Download ZIP** on the [repository page](https://github.com/h
 
 ### 2. Build BDJ.jar (Method 3 only)
 
-Open a terminal (command prompt on Windows), go to the `build/` folder and run:
+Open a terminal (command prompt on Windows), go to the repository folder and run:
 
 ```sh
 python3 build/build.py /path/to/PANA_DVD.FRM
@@ -167,9 +167,9 @@ Tests: `python3 testing/inprocess-experiment/tests/test_auto_region.py`.
 |---|---|
 | `BDJ.jar` | `usb-files/BDJ-auto.jar` |
 | `run.sh` | `usb-files/run.sh` |
-| `BDJ_DEBUG` | empty file; makes the player load `BDJ.jar` |
-| `auto_scan.txt` | empty; starts the scan thread |
-| `auto_enable.txt` | empty; lets it set PSR 20 |
+| `BDJ_DEBUG` | empty file (from `usb-files/`); makes the player load `BDJ.jar` |
+| `auto_scan.txt` | empty file (from `usb-files/`); starts the scan thread |
+| `auto_enable.txt` | empty file (from `usb-files/`); lets it set PSR 20 |
 | `psr20_value.txt` | optional; the manual fallback value (1/2/4), used when the scan finds nothing |
 
 ### Play
