@@ -772,9 +772,13 @@ shell. They do not need a player or a firmware file.
 
 **[Back to contents](#contents)**
 
-## Credits
+## Sources and references
 
-Region codes: the player accepts `1` (A), `2` (B) and `4` (C) as single region codes. The values were checked against the [Blu-ray specification (PSR 20)](https://videolan.videolan.me/libbluray/player__settings_8h.html) via libbluray, but playback tests on a UB450GN (26 Oct 2026) show stock firmware does **not** treat the byte as a PSR 20 bitmask: `7` falls back to the player's own region. DVD values follow the [DVD region code standard](https://en.wikipedia.org/wiki/DVD_region_code). The BD-Java debug mode is a standard feature of the CVM runtime used in MediaTek-based Blu-ray players.
+- Blu-ray region codes (PSR 20): [libbluray player settings](https://videolan.videolan.me/libbluray/player__settings_8h.html) — the player accepts `1` (A), `2` (B) and `4` (C) as single region codes.
+- DVD region codes: [DVD region code standard](https://en.wikipedia.org/wiki/DVD_region_code).
+- BD-Java debug mode: a standard feature of the CVM runtime used in MediaTek-based Blu-ray players.
+
+What the player actually does with these values — including why `7` falls back to its own region — is in [How it works](#how-it-works).
 
 **[Back to contents](#contents)**
 
