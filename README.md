@@ -134,14 +134,21 @@ the file is on the stick.
 
 ### Build (optional — the jar ships in the repository)
 
-**You do not need a Java compiler or the firmware file.** The tested jar is
-`usb-files/BDJ-auto.jar`; copy it to the stick as `BDJ.jar` (see the setup
-below). The rest of this section is only for rebuilding it from source, e.g.
-to change the code or target another firmware/model.
+**You do not need a Java compiler or the firmware file to use Method 1.**
+The tested jar is `usb-files/BDJ-auto.jar`; copy it to the stick as `BDJ.jar`
+(see the setup below).
 
-The rebuild needs a JDK (`javac`/`javap`), the extracted BD-J classes and the
-firmware image used by the in-process tools:
+The rest of this section is only for rebuilding it from source (changing the
+code, or another firmware/model). That **does need the firmware image**: the
+helper jar is built on the BD-J runtime extracted from `PANA_DVD.FRM` (the
+extracted classes are not in the repository), and a JDK:
 
+    # 1. extract the BD-J classes from the firmware (writes analysis/.bdj-root)
+    python3 testing/inprocess-experiment/build_inprocess.py \
+        ../firmware/AU_UPDATE_UB150_450_V127/PANA_DVD.FRM \
+        usb-files/BDJ-auto.jar
+
+    # 2. compile the helper against them and rebuild the jar
     javac --release 8 -cp analysis/.bdj-root/classes -d out \
         testing/inprocess-experiment/AutoRegionPatch.java
     python3 testing/inprocess-experiment/downgrade_class.py \
