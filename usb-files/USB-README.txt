@@ -13,7 +13,7 @@ THREE WAYS TO USE THIS STICK
   value. Tested: Jigsaw (A), The Hurt Locker (B), Wall-E Criterion (A),
   Before Sunrise Criterion (A) and Chernobyl (A+B), one stick, no settings
   change. See AUTOMATIC below. The two Criterion discs start very slowly:
-  the screen can stay black for a long time before the menu or movie - wait,
+  the screen stays black for about 30 seconds before the menu or movie - wait,
   do not power-cycle.
 
   Per-disc value (Method 2, folded into the same jar): the same jar uses
