@@ -13,3 +13,6 @@ testing/
 # Dev tests whose targets live in the local testing/ tree.
 tests/test_downgrade_class.py
 tests/test_build_inprocess.py
+
+# Dev/agent config, not user-facing
+CLAUDE.md
