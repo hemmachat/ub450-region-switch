@@ -6,3 +6,30 @@ tests/.targets.*
 __pycache__/
 autoresearch/user-dryrun/
 autoresearch/**/*.jar
+
+# Local copies of published release zips (the real assets live on GitHub Releases)
+testing/*.zip
+
+# Experiment scratch under testing/ — local research, never part of the shipped tool.
+# The files the tracked tests and README need (downgrade_class.py, usb-agent run.sh/
+# agent_server.py/test_agent.py) are committed and unaffected by these patterns.
+testing/inprocess-experiment/*.jar
+testing/inprocess-experiment/*.java
+testing/inprocess-experiment/*.s
+testing/inprocess-experiment/RESULT.md
+testing/inprocess-experiment/out/
+testing/inprocess-experiment/out-*/
+testing/inprocess-experiment/evidence/
+testing/inprocess-experiment/experiments/
+testing/inprocess-experiment/usb/
+testing/psr20-experiment/
+testing/ptrace-experiment/
+testing/updatecfg-readback/
+
+# Logs and the local-network agent files (home addresses)
+*.log
+testing/usb-agent/agent_server.txt
+testing/usb-agent/cmd.sh
+testing/usb-agent/region.sh
+testing/usb-agent/send.sh
+testing/usb-agent/README.md
