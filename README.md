@@ -198,7 +198,7 @@ The stick's root then looks like this:
     psr20_value.txt   (optional)
 
 The jar ships prebuilt. Rebuilding it from source needs the firmware image
-and a JDK; see `testing/inprocess-experiment/tests/README.md`.
+and a JDK.
 
 ### Play
 
@@ -254,12 +254,9 @@ If the stick was used for Method 1 before, delete `auto_scan.txt` and
 `auto_enable.txt` too. With either file present the scan starts, and the stick
 behaves like Method 1.
 
-The jar is the same as Method 1's (`usb-files/BDJ-auto.jar`; source
-`testing/inprocess-experiment/AutoRegionPatch.java`), built from the
-Australian V127 firmware. Copy the files to the **root** of the stick. On
-another model, rebuild it from your own firmware with
-`testing/inprocess-experiment/build_inprocess.py`. `docs/region-bitmask-finding.md`
-explains why this works and what `3` means.
+The jar is the same as Method 1's (`usb-files/BDJ-auto.jar`), built from the
+Australian V127 firmware. Copy the files to the **root** of the stick.
+`docs/region-bitmask-finding.md` explains why this works and what `3` means.
 
 ### First run (once)
 
@@ -599,8 +596,6 @@ Send `log-1.txt`, `log-2.txt`, `log-3.txt`, `dump-1.bin`, `dump-2.bin` (and
 plus your model and firmware version, in a
 [GitHub issue](https://github.com/hemmachat/ub450-region-switch/issues). The
 dot-files are hidden in Finder — press <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>.</kbd>.
-Full details, including why each run matters:
-[testing/US-UK-test-protocol.md](testing/US-UK-test-protocol.md).
 
 **[Back to contents](#contents)**
 
@@ -871,13 +866,7 @@ sh tests/test_tmo.sh                     # timeout wrapper fallback
 
 python3 tests/test_setup_usb.py          # make-usb.py: PICT matrix, all three layouts, refusals
 python3 tests/test_build_py.py           # build/build.py: patch, exec, jar
-python3 tests/test_downgrade_class.py    # downgrade_class.py: class 48
-python3 tests/test_build_inprocess.py    # probe injection: static go()
 python3 tests/test_diag_sh.py            # diag.sh: writes only to the USB
-python3 testing/inprocess-experiment/tests/test_regionpatch_value.py
-python3 testing/inprocess-experiment/tests/test_auto_region.py
-testing/inprocess-experiment/tests/run.sh  # probe suite
-python3 testing/usb-agent/test_agent.py    # agent scripts
 ```
 
 The tests need `python3`, `javac`/`javap` for the class-file suites, and a
