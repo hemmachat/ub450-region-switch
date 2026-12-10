@@ -211,7 +211,13 @@ and a JDK; see `testing/inprocess-experiment/tests/README.md`.
    With neither file, it only loads and logs `MODE=load-only`. That is a safe
    check that the class runs.
 
-The player's config gate stays at 3; nothing persistent is written.
+One setting stays on the player: `run.sh` saves the Blu-ray region byte
+as `3` (from `bd_region.txt`), and it stays after a power cycle. That `3`
+lets discs of either region start. The region the helper sets (PSR 20) is
+not saved; it lasts until the player is switched off. With the stick out,
+the player plays its own region and refuses a disc locked to another
+region, with the usual region message. To write the original byte back,
+see [How to undo it](#how-to-undo-it).
 
 **[Back to contents](#contents)**
 

@@ -178,6 +178,13 @@ echo "10. No false positives (REGIONCODE vs BDREGIONCODE)"
 DVD_OFF=$(find_offset "$D/ub150.bin" "IDX_GB_PTT_REGIONCODE")
 check "DVD at 200 not 80" "$DVD_OFF" "200"
 
+echo "11. Log banner names the current release (newest README changelog entry)"
+# testers' logs said v5.13 under release v1.19 (UK report, 11 Dec 2026)
+LATEST=$(grep -m1 -o '^\*\*v[0-9][0-9.]* ' README.md | tr -d '* ')
+BANNER=$(grep -o 'Region Switch v[0-9][0-9.]* ===' usb-files/run.sh | awk '{print $3}')
+check "run.sh banner = $LATEST" "$BANNER" "$LATEST"
+check "run.sh header = $LATEST" "$(sed -n 2p usb-files/run.sh | awk '{print $NF}')" "$LATEST"
+
 echo ""
 echo "PASS: $PASS  FAIL: $FAIL"
 if [ "$FAIL" -eq 0 ]; then

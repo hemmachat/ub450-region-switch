@@ -1,5 +1,5 @@
 #!/bin/sh
-# DP-UB450/UB150 Region Switch Script v5.13
+# DP-UB450/UB150 Region Switch Script v1.19
 # Runs automatically when a Blu-ray disc is loaded with BDJ_DEBUG on the USB.
 # Sets Blu-ray to one region code (1=A, 2=B, 4=C); 3 is written only for the
 # per-disc helper. Any other value falls back to the player's own region,
@@ -35,7 +35,7 @@ fi
 log() { echo "$1" >> "$LOG"; }
 checkpoint() { echo "$1" >> "$LOG"; sync; }
 
-echo "=== UB450 Region Switch v5.13 ===" > "$LOG"
+echo "=== UB450 Region Switch v1.19 ===" > "$LOG"
 log "Started: $(date)"
 log "Kernel: $(uname -a 2>/dev/null)"
 checkpoint "Target: DVD=$DVD_TARGET, BD=$BD_TARGET"
