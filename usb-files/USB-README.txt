@@ -1,4 +1,4 @@
-USB contents — region switch v1.18
+USB contents — region switch v1.19
 =================================
 
 Factory limitation: the player stores one Blu-ray region code at a time
@@ -30,6 +30,8 @@ THREE WAYS TO USE THIS STICK
   .dvd_backup.bin); an empty RESTORE file on the stick, run once, puts them
   back (not tested on every model). Only use it on a player you can afford
   to lose.
+  Every change, including RESTORE, needs a BD-J disc that plays in the region
+  the player is set to now. Without one the player can stay stuck on it.
 
 AUTOMATIC (both regions, stick stays in)
 ----------------------------------------
@@ -63,8 +65,10 @@ a computer: BDMV/JAR present = BD-J; absent = HDMV-only.
 THE ONE RULE: the first disc after a power-on must be one the player starts
 anyway — a region-free / A+B disc, or any disc from the player's own region
 (locked discs are fine — Chernobyl, A+B, is what we use). A disc checks the region in its first
-seconds, before the helper runs. After that first disc, every disc of either
-region plays in that session, with working menus.
+seconds, before the helper runs. After that first disc, the tested
+BD-J discs of either region played in that session, with working menus. Discs
+without Java are untested, and two testers still get the region message on
+other region A discs.
 
 Values:
   1 = region A; also plays the tested lax region B disc
@@ -87,19 +91,20 @@ Steps:
 7. Insert a disc the player starts anyway (A+B, or a disc of the player's own
    region — locked is fine). It sets the region register about 10 seconds
    after its Java starts.
-8. Without powering off, eject it and insert the disc you want to watch. Any
-   region works in that session, and disc menus keep working.
+8. Without powering off, eject it and insert the disc you want to watch.
+   The tested BD-J discs of either region played, and their menus worked.
 Keep the USB in the player while watching.
 
 Started 30 Oct 2026: a disc menu that had stopped responding to the remote
 was caused by the helper leaving its replacement interface in place. The
 helper now restores the player's own interface immediately; verified with
 Chernobyl (A+B), Jigsaw (locked A) and The Hurt Locker (locked B) in one
-session. patch_result.txt records it: "restored=" and "get20 real=1".
+session. auto_region.txt records it: "RESTORED=".
 
-patch_result.txt is written on every disc start: the region it read before
-and after ("get20 before=", "get20 after="), the interface search
-("cand=" lines, "passing=") and the restore ("restored="). If a disc is
+auto_region.txt is written when a disc's Java starts the helper: the region
+before the change and the one wanted ("NOW=", "WANT="), the region read back
+("SET="), the interface search ("passing=") and the restore ("RESTORED=").
+The next disc may not start the helper again. If a disc is
 refused, send that file together with psr20_value.txt.
 
 This applies to Blu-ray only. DVDs switch differently:
@@ -112,7 +117,7 @@ This applies to Blu-ray only. DVDs switch differently:
 BDJ-auto.jar        The current helper (both Method 1 and Method 2). Copy it
                     to the stick as BDJ.jar; it is the only jar the stick
                     needs. BDJ-region-helper.jar is the older per-disc-only
-                    jar from v5.17 - do not use it with this guide.
+                    jar from October - do not use it with this guide.
 run.sh              Release script. Writes bd_region.txt to the Blu-ray byte and
                     dvd_region.txt to the DVD byte, verifies, then logs.
 bd_region.txt       First line: 1 = Region A, 2 = Region B, 4 = Region C.
@@ -169,7 +174,7 @@ diag_output/                From diag.sh: diag_log.txt, config file copies,
                             device dumps (*.bin), strace_bdpprog.txt.
 auto_region.txt             From the auto helper on each disc start: MODE=,
                             SET=, RESTORED= and the detected REGIONS=.
-patch_result.txt            From the old per-disc-only helper (v5.17).
+patch_result.txt            From the old per-disc-only helper (October).
 
 Files starting with a dot are hidden in Finder on a Mac: press Cmd+Shift+.
 To ask for help, send region_log.txt and .config_dump.bin, plus the file that

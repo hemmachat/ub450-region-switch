@@ -189,7 +189,7 @@ def main():
         print("  Keep the stick in the player while watching.")
         print("  Insert a disc the player starts anyway (A+B, e.g. Chernobyl, or one")
         print("  of the player's own region) first: it sets the region register,")
-        print("  then every disc in that session plays.")
+        print("  then insert the disc you want to watch, without powering off.")
         if method == "1":
             print("  Discs the scan recognises set their own region; psr20_value.txt")
             print("  is the fallback (%d)." % psr20)
