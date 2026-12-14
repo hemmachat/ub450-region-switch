@@ -99,7 +99,7 @@ first.
 
 | Method | Best for | Pros | Cons |
 |---|---|---|---|
-| **1 — automatic** | BD-J discs from any region | One stick, no per-disc value. The scanner reads each disc. Tested A, B and A+B. Menus keep working. | Only discs with Java (`BDMV/JAR`). The first disc after a boot must be a warm-up disc. Some region A discs still fail. The stick stays in the player. |
+| **1 — automatic** | BD-J discs from any region | One stick, no per-disc value. The scanner reads each disc. Tested A, B and A+B. Menus keep working. | Only discs with Java (`BDMV/JAR`). Start with a warm-up disc after a boot. Some region A discs still fail. The stick stays in the player. |
 | **2 — per-disc value** | a BD-J disc the scanner does not recognise, or a fixed value | Predictable one value. Same jar. No scan needed. | Only discs with Java. A strict region B disc needs `2`, which then locks out region A. The stick stays in the player. |
 | **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. Unplugging the player restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is unplugged. Uses AU/UK V127 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a warm-up disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
@@ -465,8 +465,8 @@ restores the pointer. The replacement now lasts milliseconds.
 
 **Region timing.** A newly inserted disc checks the region in its first
 seconds, before the helper runs (about 10 seconds after the disc's Java
-starts). That is why the first disc after a boot must be a warm-up disc. After
-that, the register stays at that value for the session.
+starts). That is why you start each boot with a warm-up disc. After that, the
+register stays at that value for the session.
 
 ### The value to use
 
@@ -1028,8 +1028,8 @@ also refuse a region-0 player.
 **Not for every disc, but the tested set plays with [Method 1](#method-1--automatic-per-disc-region) (the automatic helper).**
 Jigsaw (locked A), The Hurt Locker (locked B), Wall-E and Before Sunrise
 Criterion (locked A) and Chernobyl (A+B) all played with the same stick,
-working menus and no per-disc value. The first disc after a boot must be a
-warm-up disc (A+B, or any disc of its own region, locked is fine).
+working menus and no per-disc value. Start each boot with a warm-up disc (A+B,
+or any disc of its own region, locked is fine).
 v1.20 adds the
 [HDMV-only mode](#hdmv-only-discs-no-java). Kino Lorber's *Ilsa* (HDMV-only)
 played with it on a tester's AU UB450GN, and Scream Factory's *Ghost Story*
@@ -1173,7 +1173,7 @@ What the player actually does with these values, including why `7` falls back to
 **v5.17 (30 Oct 2026).** The per-disc helper restores the player's own interface. Disc menus keep working.
 
 - **The menu freeze is fixed.** The helper used to replace the player's misc-interface object at `0x010fec00` and leave it there. That object holds none of the player's data, so the disc's Java lost its key handling (Jigsaw, 29 Oct 2026). An experiment that installed the object without writing the register froze the menu the same way. That proved the replacement was the cause, not the region value. The helper now sets PSR 20. It scans writable memory for the player's real object (first word = the misc-interface vtable `0xc92b20`) and accepts it only when its `+0x10` backend points at real code. It then writes it back. The replacement lasts milliseconds. `patch_result.txt` shows `scan ranges=`, one `cand=` line per match, `passing=`, `restored=` and `get20 real=`. Verified on the player: Chernobyl (A+B), Jigsaw (locked A) and The Hurt Locker (locked B) all played with working menus in one session (30 Oct 2026).
-- **The first disc after a boot must be a warm-up disc** (A+B or the player's own region). A disc checks the region in its first seconds, before the helper runs (~10 s after the disc's Java starts). Later discs in the session see the register already set. The helper still reads PSR 20 first and skips everything when it already matches `psr20_value.txt`.
+- **Start each boot with a warm-up disc** (A+B or the player's own region). A disc checks the region in its first seconds, before the helper runs (~10 s after the disc's Java starts). Later discs in the session see the register already set. The helper still reads PSR 20 first and skips everything when it already matches `psr20_value.txt`.
 - `usb-files/BDJ-region-helper.jar` rebuilt (1,305,156 bytes, SHA-256 `264c55126dae11b5dcababea5e92eea040157eaa00cd362634abc78ae4432d14`). `test_regionpatch_value.py` now has 12 checks (the map-permission parser, the restore path and the masked scan target). The ARM stubs are emulated under QEMU (12 checks, `testing/inprocess-experiment/experiments/restore/run_emu.sh`). During development the restore was gated by a `restore_enable.txt` file on the stick. The shipped helper always restores.
 
 **v5.16 (29 Oct 2026).** Per-disc helper demoted to experimental. Documentation and builder only. `run.sh` and the helper jar are byte-identical to v5.15, so nothing that runs on the player changed.
