@@ -6,9 +6,9 @@ Factory limitation: the player stores one Blu-ray region code at a time
 with its own region. Discs differ in how strictly they check.
 
 Temporary region (Methods 1 and 2): the region the helper sets is in memory
-only. Switching the player off or unplugging it resets it, and the player
-starts again in its own region. The only stored change is the Blu-ray region
-byte at 3, written by run.sh.
+only. Unplugging the player resets it, and the player starts again in its own
+region. The only stored change is the Blu-ray region byte at 3, written by
+run.sh.
 
 WAYS TO USE THIS STICK
 
@@ -28,7 +28,7 @@ WAYS TO USE THIS STICK
   HDMV-only discs (new in v1.20, no Java): a disc with no BDMV/JAR
   cannot start the helper. Use acfg_region.txt (1/2/4) with a BD-J warm-up
   disc. The helper sets the session region, then the HDMV disc plays. The
-  stored config is unchanged. A power cycle resets it. See HDMV-ONLY DISCS
+  stored config is unchanged. Unplugging the player resets it. See HDMV-ONLY DISCS
   below.
 
   Region switch (Method 3, simple): set bd_region.txt to 1, 2 or 4, run this
@@ -81,7 +81,7 @@ read-only diagnostic).
 3. auto_region.txt should show MODE=acfg-write, ACFG_BEFORE=, ACFG_AFTER=1
    (or 2/4) and RESTORED=. The current disc's register is not changed.
 4. Without powering off, eject it and insert the HDMV disc. It should play.
-5. A power cycle returns the player to its stored region. The next session
+5. Unplugging the player returns it to its stored region. The next session
    needs a warm-up again.
 
 Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino Lorber's
