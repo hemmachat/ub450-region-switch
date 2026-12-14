@@ -84,7 +84,8 @@ region_log.txt and the exact message; do not switch to Method 3. Method 3
 also plays HDMV discs, but it stores the region and needs a region A/A+B
 BD-J disc to switch back.
 
-Examples: Charlie's Angels: Full Throttle (the first Blu-ray), Fox's 2006 wave
+Examples: Sony's 2005 Charlie's Angels: Full Throttle test disc (HDMV, never
+sold), Fox's 2006 wave
 (Fantastic Four, Kingdom of Heaven, Kiss of the Dragon, The Transporter),
 Warner rental discs, many small/European BD-Rs. Newer discs from smaller
 labels (some Kino Lorber and Scream Factory) can lack Java too, so the release
