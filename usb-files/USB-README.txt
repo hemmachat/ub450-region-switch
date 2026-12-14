@@ -80,7 +80,8 @@ read-only diagnostic).
    needs a warm-up again.
 
 Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino Lorber's
-Ilsa (HDMV-only, no BDMV/JAR) played after a BD-J warm-up disc.
+Ilsa (HDMV-only, no BDMV/JAR) and Scream Factory's Ghost Story (BD-J) both
+played with this stick and the warm-up steps.
 
 If the HDMV disc still shows the region message, send auto_region.txt,
 region_log.txt and the exact message. Do not switch to Method 3. Method 3

@@ -97,9 +97,36 @@ first.
 | **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. A power cycle restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until power-off. Uses AU/UK V127 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a BD-J disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
 
+### Movies confirmed on v1.20 (14 Dec 2026)
+
+A tester on a second AU UB450GN (firmware V127) played these two region A
+discs with the v1.20 stick:
+
+| Movie | Disc | Java | Stick setting |
+|---|---|---|---|
+| *Ilsa* | Kino Lorber Blu-ray | HDMV-only (no `BDMV/JAR`) | `acfg_region.txt` = `1` |
+| *Ghost Story* | Scream Factory Blu-ray | BD-J | `acfg_region.txt` = `1` |
+
+Use the [Method 2 HDMV-only mode](#hdmv-only-discs-no-java) stick for both.
+The steps are the same:
+
+1. Set `acfg_region.txt` to `1` on the stick. Keep `bd_region.txt` at `3`
+   and `dvd_region.txt` empty.
+2. Power on with the stick in the player. Wait for the home screen, then 15
+   more seconds.
+3. Insert a BD-J disc the player plays (its own region or A+B). Wait for its
+   menu, then 10 more seconds.
+4. Check that `auto_region.txt` on the stick shows `MODE=acfg-write`,
+   `ACFG_BEFORE=`, `ACFG_AFTER=1` and `RESTORED=`.
+5. Without powering off, eject the warm-up disc and insert *Ilsa* or
+   *Ghost Story*. It should play.
+
+A power cycle resets the region. The next session needs a warm-up again.
+
 ## Contents
 
 - [Which method should I use?](#which-method-should-i-use)
+  - [Movies confirmed on v1.20](#movies-confirmed-on-v120)
 - [What you need](#what-you-need)
 - [Common setup](#common-setup)
 - [Make the USB automatically (optional)](#make-the-usb-automatically-optional)
@@ -475,7 +502,8 @@ player's in-memory region image instead. It does this from a BD-J warm-up
 disc. The next disc start reports that region natively. The stored config file
 is not changed, and the write lasts only until the player is switched off.
 Confirmed on 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino
-Lorber's *Ilsa*, an HDMV-only disc, played after a BD-J warm-up disc.
+Lorber's *Ilsa* (HDMV-only) and Scream Factory's *Ghost Story* (BD-J) both
+played with this stick and the warm-up steps below.
 
 Stick: the Method 2 files above, with `acfg_region.txt` on the root. Its
 first line is the region the HDMV disc needs: `1` = A, `2` = B, `4` = C.
