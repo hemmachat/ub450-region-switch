@@ -88,11 +88,11 @@ first.
 - **HDMV-only:** a simpler menu with no Java. The helper cannot run on the disc
   itself.
 - **Warm-up disc:** the first disc after the player is powered on (or
-  unplugged and powered on again). It must be a BD-J disc the player starts
-  anyway: A+B, or a disc of the player's own region (locked is fine). The
-  helper or script runs on it and sets the region. Wait for its menu, then
-  eject it and insert the disc you want to watch. For an HDMV-only disc,
-  insert the warm-up disc first and the HDMV disc second.
+  unplugged and powered on again). It must be a BD-J disc the player can play
+  without the helper: A+B, or a disc of the player's own region (locked is
+  fine). The helper or script runs on it and sets the region. Wait for its
+  menu, then eject it and insert the disc you want to watch. For an HDMV-only
+  disc, insert the warm-up disc first and the HDMV disc second.
 - **1, 2, 4:** the values used in the text files. 1 = A, 2 = B, 4 = C.
 
 ### Compare the methods
@@ -515,9 +515,9 @@ player. For the tested discs, `1` needs no change at all.
 - A locked B disc that checks strictly needs `2`, which then locks out region
   A discs.
 - The player must have the byte at `3` (the first run above).
-- **Insert a warm-up disc first.** It must be a BD-J disc the player starts
-  anyway: A+B, or any disc of its own region (locked is fine). It must reach
-  its menu. A disc of the other region checks the region in its first seconds,
+- **Insert a warm-up disc first.** It must be a BD-J disc the player can play
+  without the helper: A+B, or any disc of its own region (locked is fine). It
+  must reach its menu. A disc of the other region checks the region in its first seconds,
   before the helper runs. After the register is set, the tested BD-J discs
   played in that session. Discs without Java need the
   [HDMV-only mode](#hdmv-only-discs-no-java) below.

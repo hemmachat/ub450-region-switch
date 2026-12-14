@@ -93,7 +93,7 @@ misc interface back, so disc menus keep working. Verified on the player on
 30 Oct 2026: Chernobyl (A+B), Jigsaw (locked A) and The Hurt Locker (locked B)
 all played with working menus in one session. The byte `3` still does not open
 the player's gate when the stick is out, and the first disc after a boot must
-be one the player starts anyway (see the timing note below).
+be one the player can start without the helper (see the timing note below).
 
 With the config byte at `3` and the helper setting PSR 20, measured on the
 same three discs:
@@ -118,7 +118,7 @@ same three discs:
 - **Region timing.** A freshly inserted disc checks the region in its first
   seconds, before the helper runs (~10 s after the disc's Java starts). A
   fresh Jigsaw start at byte `3` therefore shows the region message even with
-  a 10 s or 90 s patch; a disc the player starts anyway (A+B, or any disc of its own region —
+  a 10 s or 90 s patch; a disc the player can start without the helper (A+B, or any disc of its own region —
   locked is fine) is needed first, and later discs in the session see the register already set.
   The helper still reads PSR 20 first and skips everything when it matches
   `psr20_value.txt` (`already set, patch skipped`).

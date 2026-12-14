@@ -104,8 +104,8 @@ BD-J. No JAR means HDMV-only. Kino Lorber's Ilsa has no JAR and is HDMV-only.
 Scream Factory's Ghost Story has BD-J.
 
 THE ONE RULE: after a power-on, start with a warm-up disc. A warm-up disc is
-a BD-J disc the player starts anyway: a region-free / A+B disc, or any disc
-from the player's own region. Locked discs are fine.
+a BD-J disc the player can play without the helper: a region-free / A+B disc,
+or any disc from the player's own region. Locked discs are fine.
 Chernobyl (A+B) is what we use. A disc checks the region in its first seconds,
 before the helper runs. After the warm-up disc, the tested BD-J discs of either
 region played in that session, with working menus. Discs without Java need the
