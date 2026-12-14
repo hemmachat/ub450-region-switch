@@ -41,8 +41,9 @@ WAYS TO USE THIS STICK
   .dvd_backup.bin). An empty RESTORE file on the stick, run once, puts them
   back (not tested on every model). Only use it on a player you can afford
   to lose.
-  Every change, including RESTORE, needs a BD-J disc that plays in the region
-  the player is set to now. Without one the player can stay stuck on it.
+  Every change, including RESTORE, needs a warm-up disc that plays in the
+  region the player is set to now. Without one the player can stay stuck on
+  it.
 
 AUTOMATIC (both regions, stick stays in)
 ----------------------------------------
@@ -76,13 +77,13 @@ read-only diagnostic).
 
 1. Unplug the player at the wall, insert the stick, power on. Press Return if
    the USB media menu appears. Wait for the home screen, then 15 more seconds.
-2. Insert a BD-J disc the player starts (its own region, or A+B). It does not
-   need to be the target region. Wait for its menu plus 10 seconds.
+2. Insert a warm-up disc (its own region, or A+B). It does not need to be the
+   target region. Wait for its menu plus 10 seconds.
 3. auto_region.txt should show MODE=acfg-write, ACFG_BEFORE=, ACFG_AFTER=1
    (or 2/4) and RESTORED=. The current disc's register is not changed.
 4. Without powering off, eject it and insert the HDMV disc. It should play.
 5. Unplugging the player returns it to its stored region. The next session
-   needs a warm-up again.
+   needs a warm-up disc again.
 
 Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino Lorber's
 Ilsa (HDMV-only, no BDMV/JAR) and Scream Factory's Ghost Story (BD-J) both
@@ -102,14 +103,15 @@ year does not tell you. Check a disc on a computer: BDMV/JAR present means
 BD-J. No JAR means HDMV-only. Kino Lorber's Ilsa has no JAR and is HDMV-only.
 Scream Factory's Ghost Story has BD-J.
 
-THE ONE RULE: the first disc after a power-on must be one the player starts
-anyway: a region-free / A+B disc, or any disc from the player's own region.
-Locked discs are fine. Chernobyl (A+B) is what we use. A disc checks the
-region in its first seconds, before the helper runs. After that first disc,
-the tested BD-J discs of either region played in that session, with working
-menus. Discs without Java need the HDMV-only mode above. The v1.20 HDMV-only
-mode was confirmed with Kino Lorber's Ilsa (HDMV-only) on a tester's AU
-UB450GN. With the BD-J helper, Jigsaw (locked A) played as the next disc.
+THE ONE RULE: the first disc after a power-on must be a warm-up disc. A
+warm-up disc is a BD-J disc the player starts anyway: a region-free / A+B
+disc, or any disc from the player's own region. Locked discs are fine.
+Chernobyl (A+B) is what we use. A disc checks the region in its first seconds,
+before the helper runs. After the warm-up disc, the tested BD-J discs of either
+region played in that session, with working menus. Discs without Java need the
+HDMV-only mode above. The v1.20 HDMV-only mode was confirmed with Kino
+Lorber's Ilsa (HDMV-only) on a tester's AU UB450GN. With the BD-J helper,
+Jigsaw (locked A) played as the next disc.
 
 Values:
   1 = region A. It also plays the tested lax region B disc.
@@ -129,9 +131,9 @@ Steps:
 4. Eject the USB from the computer, put it back in the player.
 5. Unplug the player at the wall, then power on with the stick in.
 6. Wait for the home screen, then wait about 15 seconds more.
-7. Insert a disc the player starts anyway (A+B, or a disc of the player's own
-   region, locked is fine). It sets the region register about 10 seconds
-   after its Java starts.
+7. Insert a warm-up disc (A+B, or a disc of the player's own region, locked is
+   fine). The helper sets the region register about 10 seconds after its Java
+   starts.
 8. Without powering off, eject it and insert the disc you want to watch.
    The tested BD-J discs of either region played, and their menus worked.
 Keep the USB in the player while watching.
@@ -151,8 +153,8 @@ refused, send that file together with psr20_value.txt.
 This applies to Blu-ray only. DVDs switch differently:
 1. Set dvd_region.txt (0=free, 1=US, 2=Europe, 3=SE Asia, 4=Australia,
    5=Russia/India, 6=China) and put this USB in the player.
-2. Insert a Blu-ray with BD-J that the player can play (a DVD cannot run
-   run.sh). Wait ~30 s for "Config write VERIFIED".
+2. Insert a warm-up disc (a Blu-ray with BD-J that the player can play). A DVD
+   cannot run run.sh. Wait ~30 s for "Config write VERIFIED".
 3. Unplug the player at the wall, power on, insert the DVD.
 
 BDJ-auto.jar        The current helper (Methods 1 and 2 and the HDMV-only
@@ -194,8 +196,9 @@ How to run the region switch
 1. Unplug the player's power cord (or switch the socket off). Do not use the remote.
 2. Plug the USB into the player, plug the player back in and turn it on.
 3. Wait for the home screen, then wait about 15 seconds more, then insert a
-   Blu-ray with BD-J that the player can currently play: its current region,
-   or a region-free/A+B disc. Let the disc menu load. If only the player's
+   warm-up disc: a Blu-ray with BD-J that the player can currently play,
+   either its current region or a region-free/A+B disc. Let the disc menu load.
+   If only the player's
    home screen appears, press Top Menu. A disc from another region may show a
    region message and never start its Java, so the script does not run from
    that screen.
