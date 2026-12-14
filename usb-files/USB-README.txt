@@ -20,7 +20,7 @@ WAYS TO USE THIS STICK
   psr20_value.txt (1/2/4) when the scanner does not recognise a disc. See
   PER-DISC REGION below.
 
-  HDMV-only discs (new v1.20 pre-release, no Java): a disc with no BDMV/JAR
+  HDMV-only discs (new in v1.20, no Java): a disc with no BDMV/JAR
   cannot start the helper. Use acfg_region.txt (1/2/4) with a BD-J warm-up
   disc. The helper sets the session region, then the HDMV disc plays. The
   stored config is unchanged. A power cycle resets it. See HDMV-ONLY DISCS
@@ -62,7 +62,7 @@ then puts the player's own interface back, so disc menus keep working.
 HDMV-ONLY DISCS (no Java)
 -------------------------
 Discs that use the HDMV menu system (no Java) cannot start the helper:
-there is no BDMV/JAR folder. New in the v1.20 pre-release: the helper writes
+there is no BDMV/JAR folder. New in v1.20: the helper writes
 the player's in-memory region image from a BD-J warm-up disc, so the next disc
 start reports that region natively. Put acfg_region.txt on the stick with the
 target region on line 1: 1 = A, 2 = B, 4 = C. The shipped file is 1. Keep
@@ -79,6 +79,9 @@ read-only diagnostic).
 5. A power cycle returns the player to its stored region. The next session
    needs a warm-up again.
 
+Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino Lorber's
+Ilsa (HDMV-only, no BDMV/JAR) played after a BD-J warm-up disc.
+
 If the HDMV disc still shows the region message, send auto_region.txt,
 region_log.txt and the exact message. Do not switch to Method 3. Method 3
 also plays HDMV discs, but it stores the region and needs a region A or A+B
@@ -90,16 +93,17 @@ sold), Fox's 2006 wave
 Warner rental discs, many small/European BD-Rs. Newer discs from smaller
 labels (some Kino Lorber and Scream Factory) can lack Java too, so the release
 year does not tell you. Check a disc on a computer: BDMV/JAR present means
-BD-J. No JAR means HDMV-only.
+BD-J. No JAR means HDMV-only. Kino Lorber's Ilsa has no JAR and is HDMV-only.
+Scream Factory's Ghost Story has BD-J.
 
 THE ONE RULE: the first disc after a power-on must be one the player starts
 anyway: a region-free / A+B disc, or any disc from the player's own region.
 Locked discs are fine. Chernobyl (A+B) is what we use. A disc checks the
 region in its first seconds, before the helper runs. After that first disc,
 the tested BD-J discs of either region played in that session, with working
-menus. Discs without Java need the HDMV-only mode above. The v1.20
-pre-release was confirmed with Jigsaw (locked A) as the next disc. The AU/UK
-HDMV discs are the final test.
+menus. Discs without Java need the HDMV-only mode above. The v1.20 HDMV-only
+mode was confirmed with Kino Lorber's Ilsa (HDMV-only) on a tester's AU
+UB450GN. With the BD-J helper, Jigsaw (locked A) played as the next disc.
 
 Values:
   1 = region A. It also plays the tested lax region B disc.
@@ -158,7 +162,7 @@ bd_region.txt       First line: 1 = Region A, 2 = Region B, 4 = Region C.
 psr20_value.txt     Per-disc region for the hook above (1, 2, 4 or 7, ships
                     with 1).
                     Read when a disc starts. No restart needed.
-acfg_region.txt     HDMV-only mode (new v1.20): first line 1 = A, 2 = B,
+acfg_region.txt     HDMV-only mode (new in v1.20): first line 1 = A, 2 = B,
                     4 = C. Put it on the stick with a BD-J warm-up disc.
                     Ignored for BD-J discs. Do not add acfg_probe.txt.
 dvd_region.txt      First line: 0 = region-free, 1 = US, 2 = Europe, 3 = SE Asia,
