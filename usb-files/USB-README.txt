@@ -7,8 +7,8 @@ with its own region. Discs differ in how strictly they check.
 
 Temporary region (Methods 1 and 2): the region the helper sets is in memory
 only. Switching the player off or unplugging it resets it, and the player
-starts again in its own region. The helper never writes the player's stored
-region. Only the Blu-ray region byte at 3 stays on the player.
+starts again in its own region. The only stored change is the Blu-ray region
+byte at 3, written by run.sh.
 
 WAYS TO USE THIS STICK
 
@@ -170,7 +170,9 @@ psr20_value.txt     Per-disc region for the hook above (1, 2, 4 or 7, ships
                     Read when a disc starts. No restart needed.
 acfg_region.txt     HDMV-only mode (new in v1.20): first line 1 = A, 2 = B,
                     4 = C. Put it on the stick with a BD-J warm-up disc.
-                    Ignored for BD-J discs. Do not add acfg_probe.txt.
+                    When present, the helper writes the in-memory region image
+                    and skips the BD-J scan and PSR 20 set. Remove it for
+                    normal BD-J use. Do not add acfg_probe.txt.
 dvd_region.txt      First line: 0 = region-free, 1 = US, 2 = Europe, 3 = SE Asia,
                     4 = Australia, 5 = Russia/India, 6 = China.
                     Default: 1 (US). Make the file empty to skip the DVD
