@@ -4,8 +4,11 @@ Play Blu-ray and DVD discs from other regions on a DP-UB450, DP-UB150 or a
 similar MediaTek-based player. You do not need to solder anything.
 
 Methods 1 and 2 save one setting on the player (the Blu-ray region byte, set
-to `3`) and keep the USB stick in the player while you watch. Method 3
-changes the player's own region, so read its warning before you use it.
+to `3`) and keep the USB stick in the player while you watch. The region the
+helper sets for a film is temporary: switching the player off or unplugging it
+resets it, and the player starts again in its own region. Your player's own
+region setting and firmware are not changed. Method 3 changes the player's own
+region, so read its warning before you use it.
 
 > **v1.20 (15 Dec 2026): HDMV-only discs (no `BDMV/JAR`) can now be played.**
 > The helper sets the region from a BD-J warm-up disc, then you insert the
@@ -325,9 +328,10 @@ and a JDK.
 One setting stays on the player. `run.sh` saves the Blu-ray region byte as `3`
 (from `bd_region.txt`), and it stays after a power cycle. That `3` lets discs
 of either region start. The region the helper sets (PSR 20) is not saved. It
-lasts until the player is switched off. With the stick out, the player plays
-its own region and refuses a disc locked to another region, with the usual
-region message. To write the original byte back, see
+lasts until the player is switched off or unplugged, and the helper never
+writes the player's stored region. With the stick out, the player plays its
+own region and refuses a disc locked to another region, with the usual region
+message. To write the original byte back, see
 [How to undo it](#how-to-undo-it).
 
 **[Back to contents](#contents)**
@@ -344,7 +348,12 @@ region B disc in the same session, with the USB left in the player. **Insert a
 disc the player starts anyway first.** Use an A+B disc, or any disc of the
 player's own region (locked is fine). It must reach its menu, because the
 helper loads with the disc's Java. That disc sets the register for the
-session. The tested BD-J discs then played. Discs without Java are untested.
+session. The tested BD-J discs then played. Discs without Java need
+[HDMV-only mode](#hdmv-only-discs-no-java).
+
+The region the helper sets is not saved. Switching the player off or unplugging
+it clears it, and the player starts again in its own region. The helper never
+writes the player's stored region.
 
 ### Set up the USB (once)
 
@@ -500,7 +509,8 @@ have no `BDMV/JAR`. The helper cannot start on them, so the Java register it
 sets does not reach their region check. For these discs the helper writes the
 player's in-memory region image instead. It does this from a BD-J warm-up
 disc. The next disc start reports that region natively. The stored config file
-is not changed, and the write lasts only until the player is switched off.
+is not changed, and the write lasts only until the player is switched off or
+unplugged.
 Confirmed on 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino
 Lorber's *Ilsa* (HDMV-only) and Scream Factory's *Ghost Story* (BD-J) both
 played with this stick and the warm-up steps below.
@@ -673,9 +683,10 @@ If you ever want to go back to your original region:
 2. Repeat [Run it](#run-it) in Method 3. Unplug the player, plug in the USB, insert a playable Blu-ray with BD-J, and wait. Then unplug it again, remove the USB, plug it back in and turn it on
 
 With the helper (Methods 1 and 2), pulling the USB out is enough for normal
-use: the player then plays its own region again. The stored `3` stays on the
-player. To put the original byte back as well, use the same stick and follow
-the two steps above.
+use: the player then plays its own region again. The region the helper sets is
+never saved. Switching the player off or unplugging it clears it. The stored
+`3` stays on the player. To put the original byte back as well, use the same
+stick and follow the two steps above.
 
 The player restores your original region from the backup saved during the
 first run, including the EEPROM DVD region if it was changed. The backup is
@@ -922,7 +933,9 @@ If you try it on a different model, please report back by opening an issue.
 ### Is this safe? Can it brick my player?
 
 Methods 1 and 2 store one byte on the player (the Blu-ray region byte, set to
-`3`). The region the helper sets is only in memory. Method 3 changes the
+`3`). The region the helper sets is only in memory: switching the player off or
+unplugging it clears it, and the player starts again in its own region. The
+helper never writes the player's stored region. Method 3 changes the
 player's own region, so read its warning first. The worst case is a wrong or
 interrupted write that leaves the player on the wrong region or unable to
 start. The backups and `RESTORE` are the recovery. They are untested on some

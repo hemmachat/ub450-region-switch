@@ -5,6 +5,11 @@ Factory limitation: the player stores one Blu-ray region code at a time
 (1 = A, 2 = B, 4 = C). A locked disc compares the player's region register
 with its own region. Discs differ in how strictly they check.
 
+Temporary region (Methods 1 and 2): the region the helper sets is in memory
+only. Switching the player off or unplugging it resets it, and the player
+starts again in its own region. The helper never writes the player's stored
+region. Only the Blu-ray region byte at 3 stays on the player.
+
 WAYS TO USE THIS STICK
 
   Automatic (Method 1, recommended, tested 8 Dec 2026): the stick stays in
