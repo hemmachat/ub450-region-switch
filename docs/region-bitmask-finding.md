@@ -139,3 +139,34 @@ same three discs:
   disc and the lax locked B disc both play). A locked B disc that checks
   strictly would still need `2`.
 
+## HDMV-only discs and the config image (14 Dec 2026)
+
+The helper's PSR 20 write is Java-side only; playback/CPS never reads
+`0x010fc27c` (the 28 Oct probe found only two native functions on that
+global). An HDMV-only disc never starts the helper, and its region comes from
+the ACFG image: at disc start, `bdpprog` (`playback_center.c`) calls
+`a_cfg_get_bdregioncode` at `0x80fe4e`, then `c_pbmg_region_code_set(0, value)`
+at `0x80fe5c`. With config byte 3 the image says the player's own region (B),
+so a region A HDMV disc is refused.
+
+`a_cfg_set_bdregioncode` (`0x7bbf28`) writes only the in-memory image (field 5,
+one byte, via `0x789ccc` -> `0x78eab0`). The file flush `0x78a528` is gated by
+the dirty byte at `0x011a5a78+0x32d`; this setter does not set it, so a
+session-only change should not persist (hardware shutdown test pending). A
+read-only probe (magic GPR `0xFF0` through the helper's getGPR stub, gated by
+`acfg_probe.txt`) was confirmed on the AU player on 14 Dec 2026:
+`ACFG_NOW=2`, `passing=2 exact=1`, `RESTORED=…`, no `SET=` and no write.
+
+The gated write is implemented with a direct image write: `acfg_region.txt`
+(1/2/4) makes the helper read the ACFG image pointer/size with its read-word
+GPR path, write one byte at image+237, and read it back through the getter. It
+does not change PSR and does not call the ACFG setter (that path blocked in the
+BD-J thread and blanked the screen on 14 Dec 2026; a hard cut recovered the
+player and the config file was untouched). On the AU player on 14 Dec 2026 the
+image went from 2 to 1 (`ACFG_BEFORE=2`, `ACFG_AFTER=1`, `ACFG_WRITE=ok`,
+`RESTORED=…`) with the disc still playing. A locked region A BD-J disc
+(Jigsaw) then played as the next disc in the same session, with the helper in
+write mode and not setting PSR, so the ACFG image reached the disc-start
+engine. The stored config file byte 237 read `03` (unchanged): the write is
+session-only. The HDMV-only A disc playback is the remaining test.
+

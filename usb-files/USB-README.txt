@@ -1,11 +1,11 @@
-USB contents — region switch v1.19
+USB contents — region switch v1.20
 =================================
 
 Factory limitation: the player stores one Blu-ray region code at a time
 (1 = A, 2 = B, 4 = C). A locked disc compares the player's region register
 with its own region. Discs differ in how strictly they check.
 
-THREE WAYS TO USE THIS STICK
+WAYS TO USE THIS STICK
 
   Automatic (Method 1, recommended, tested 8 Dec 2026): the stick stays in
   the player; BDJ.jar (BDJ-auto.jar) reads the playing disc's own region
@@ -19,6 +19,12 @@ THREE WAYS TO USE THIS STICK
   Per-disc value (Method 2, folded into the same jar): the same jar uses
   psr20_value.txt (1/2/4) when the scanner does not recognise a disc. See
   PER-DISC REGION below.
+
+  HDMV-only discs (new v1.20 pre-release, no Java): a disc with no BDMV/JAR
+  cannot start the helper. Use acfg_region.txt (1/2/4) with a BD-J warm-up
+  disc; the helper sets the session region, then the HDMV disc plays. The
+  stored config is unchanged; a power cycle resets. See HDMV-ONLY DISCS
+  below.
 
   Region switch (Method 3, simple): set bd_region.txt to 1, 2 or 4, run this
   stick once, then unplug the player at the wall and remove the stick. The
@@ -53,22 +59,46 @@ helper scans the disc about 10 seconds after its Java starts; if the scan
 finds no region it uses the first line of psr20_value.txt. Either way it
 then puts the player's own interface back, so disc menus keep working.
 
-HDMV-ONLY DISCS (Method 3 only)
--------------------------------
-Old discs that use the HDMV menu system (no Java) cannot run the helper:
-there is no BDMV/JAR folder on the disc. Use the region switch (Method 3)
-instead. Examples: Charlie's Angels: Full Throttle (the first Blu-ray), Fox's
-2006 wave (Fantastic Four, Kingdom of Heaven, Kiss of the Dragon, The
-Transporter), Warner rental discs, many small/European BD-Rs. Check a disc on
-a computer: BDMV/JAR present = BD-J; absent = HDMV-only.
+HDMV-ONLY DISCS (no Java)
+-------------------------
+Discs that use the HDMV menu system (no Java) cannot start the helper:
+there is no BDMV/JAR folder. New in the v1.20 pre-release: the helper writes
+the player's in-memory region image from a BD-J warm-up disc, so the next disc
+start reports that region natively. Put acfg_region.txt on the stick with the
+target region on line 1 (1 = A, 2 = B, 4 = C; the shipped file is 1). Keep
+bd_region.txt at 3 and dvd_region.txt empty. Do not add acfg_probe.txt (the
+read-only diagnostic).
+
+1. Unplug the player at the wall, insert the stick, power on. Press Return if
+   the USB media menu appears; wait for the home screen plus 15 seconds.
+2. Insert a BD-J disc the player starts (its own region, or A+B). It does not
+   need to be the target region. Wait for its menu plus 10 seconds.
+3. auto_region.txt should show MODE=acfg-write, ACFG_BEFORE=, ACFG_AFTER=1
+   (or 2/4) and RESTORED=. The current disc's register is not changed.
+4. Without powering off, eject it and insert the HDMV disc. It should play.
+5. A power cycle returns the player to its stored region; the next session
+   needs a warm-up again.
+
+If the HDMV disc still shows the region message, send auto_region.txt,
+region_log.txt and the exact message; do not switch to Method 3. Method 3
+also plays HDMV discs, but it stores the region and needs a region A/A+B
+BD-J disc to switch back.
+
+Examples: Charlie's Angels: Full Throttle (the first Blu-ray), Fox's 2006 wave
+(Fantastic Four, Kingdom of Heaven, Kiss of the Dragon, The Transporter),
+Warner rental discs, many small/European BD-Rs. Newer discs from smaller
+labels (some Kino Lorber and Scream Factory) can lack Java too, so the release
+year does not tell you. Check a disc on a computer: BDMV/JAR present = BD-J;
+absent = HDMV-only.
 
 THE ONE RULE: the first disc after a power-on must be one the player starts
 anyway — a region-free / A+B disc, or any disc from the player's own region
 (locked discs are fine — Chernobyl, A+B, is what we use). A disc checks the region in its first
 seconds, before the helper runs. After that first disc, the tested
 BD-J discs of either region played in that session, with working menus. Discs
-without Java are untested, and two testers still get the region message on
-other region A discs.
+without Java need the HDMV-only mode above. The v1.20 pre-release was
+confirmed with Jigsaw (locked A) as the next disc; the AU/UK HDMV discs are
+the final test.
 
 Values:
   1 = region A; also plays the tested lax region B disc
@@ -114,10 +144,11 @@ This applies to Blu-ray only. DVDs switch differently:
    run.sh). Wait ~30 s for "Config write VERIFIED".
 3. Unplug the player at the wall, power on, insert the DVD.
 
-BDJ-auto.jar        The current helper (both Method 1 and Method 2). Copy it
-                    to the stick as BDJ.jar; it is the only jar the stick
-                    needs. BDJ-region-helper.jar is the older per-disc-only
-                    jar from October - do not use it with this guide.
+BDJ-auto.jar        The current helper (Methods 1 and 2 and the HDMV-only
+                    mode). Copy it to the stick as BDJ.jar; it is the only
+                    jar the stick needs. BDJ-region-helper.jar is the older
+                    per-disc-only jar from October - do not use it with this
+                    guide.
 run.sh              Release script. Writes bd_region.txt to the Blu-ray byte and
                     dvd_region.txt to the DVD byte, verifies, then logs.
 bd_region.txt       First line: 1 = Region A, 2 = Region B, 4 = Region C.
@@ -126,6 +157,9 @@ bd_region.txt       First line: 1 = Region A, 2 = Region B, 4 = Region C.
 psr20_value.txt     Per-disc region for the hook above (1, 2, 4 or 7; ships
                     with 1).
                     Read when a disc starts; no restart needed.
+acfg_region.txt     HDMV-only mode (new v1.20): first line 1 = A, 2 = B,
+                    4 = C. Put it on the stick with a BD-J warm-up disc.
+                    Ignored for BD-J discs; do not add acfg_probe.txt.
 dvd_region.txt      First line: 0 = region-free, 1 = US, 2 = Europe, 3 = SE Asia,
                     4 = Australia, 5 = Russia/India, 6 = China.
                     Default: 1 (US). Make the file empty to skip the DVD
@@ -172,8 +206,10 @@ REGION_FREE_FAILED.txt      Why it stopped (config file not found, BD region
                             is used.
 diag_output/                From diag.sh: diag_log.txt, config file copies,
                             device dumps (*.bin), strace_bdpprog.txt.
-auto_region.txt             From the auto helper on each disc start: MODE=,
-                            SET=, RESTORED= and the detected REGIONS=.
+auto_region.txt             From the helper on each disc start: MODE=, SET=,
+                            RESTORED= and the detected REGIONS= for BD-J;
+                            MODE=acfg-write, ACFG_BEFORE=, ACFG_AFTER= for
+                            the HDMV-only mode.
 patch_result.txt            From the old per-disc-only helper (October).
 
 Files starting with a dot are hidden in Finder on a Mac: press Cmd+Shift+.

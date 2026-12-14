@@ -1,0 +1,6 @@
+1
+# Region for HDMV-only discs (no BDMV/JAR): 1 = A, 2 = B, 4 = C.
+# Copy this file to the stick root with a BD-J warm-up disc. The helper writes
+# the session region; the next disc start reports it. The stored config file
+# is not changed, and a power cycle resets it.
+# Remove this file for normal Method 1/2 BD-J use.
