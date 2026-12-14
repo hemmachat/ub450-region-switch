@@ -233,7 +233,7 @@ https://github.com/hemmachat/ub450-region-switch#something-not-working-send-us-t
 Check the disc has BD-J on a computer
 -------------------------------------
 Open the disc and look for BDMV/JAR/ containing one or more .jar files. If the
-JAR folder is missing or empty, the disc cannot trigger the script. MakeMKV or
+JAR folder is missing or empty, the disc cannot start the script. MakeMKV or
 any Blu-ray disc tool shows the same folders if you have no drive.
 
 To go back to Region B later: set the first line of bd_region.txt to 2 and run once more.

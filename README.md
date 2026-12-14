@@ -171,7 +171,7 @@ build.
   discs have BD-J. To check, open the disc on a computer and look for a
   `BDMV/JAR/` folder with one or more `.jar` files. See "How do I check the
   disc has BD-J?" below. Do not use the disc from the other region as the
-  trigger disc. With the region switcher, that disc can stop at the
+  warm-up disc. With the region switcher, that disc can stop at the
   region-error screen before its Java starts, so the script never runs. With
   the Method 2 helper loaded, a mismatched disc's Java does start (measured
   29 Oct 2026). If the script does not start, try another playable BD-J disc.
@@ -1175,7 +1175,7 @@ What the player actually does with these values, including why `7` falls back to
 - Added the reference section "Something not working? Send us these files". It lists every file the tool writes to the USB and what each contains. For each symptom it says which files to send: stopped early, region reverted after a power-off, wrong values, DVD/EEPROM, per-disc helper, general. The US/UK protocol now saves `.config_dump.bin` per run (`dump-1.bin` …), because it is overwritten every run. `patch_result.txt` is documented for the helper; `USB-README.txt` lists the written files. Also corrected the helper's stick requirements: keep `run.sh` and `bd_region.txt` = `3`, because the helper jar also runs `run.sh` on each disc start. Replaced the build-error FAQ with the messages `build.py` actually prints.
 - Tests: target selection 651 checks, pairwise 154, EEPROM 54, offset/write 30, US portability 6, TMO 4, agent scripts 8.
 
-**v5.12 (documentation)** — Corrected the trigger-disc instructions. The script runs from a Blu-ray the player can currently play (same region as its setting, or region-free/A+B) that has BD-J. A disc from another region can stop at the region-error screen before its Java starts. On 28 Oct 2026, The Hurt Locker (B locked) at region A did not run the script; Chernobyl (A+B) did, after which The Hurt Locker played. The playback table now marks The Hurt Locker at `2` as tested.
+**v5.12 (documentation)** — Corrected the warm-up disc instructions. The script runs from a Blu-ray the player can currently play (same region as its setting, or region-free/A+B) that has BD-J. A disc from another region can stop at the region-error screen before its Java starts. On 28 Oct 2026, The Hurt Locker (B locked) at region A did not run the script; Chernobyl (A+B) did, after which The Hurt Locker played. The playback table now marks The Hurt Locker at `2` as tested.
 
 **v5.11 (documentation)** — Corrected the DVD region 0 claim. Setting `dvd_region.txt` to `0` writes only the config file, and the firmware reads the DVD region from the hardware EEPROM at boot. A region-0 setting has not been verified to play discs from other regions on these players. v3.2 recorded region 0 failing, the EEPROM copy has never been written on any logged unit, and no DVD playback test exists for any value. The script is unchanged from v5.10. `DVD_EEPROM` is still the only way to write the EEPROM copy, and that path remains unverified. The Blu-ray ambiguity from 26 Oct is also closed. A locked region B disc (The Hurt Locker, Roadshow) refuses at `1` on the AU UB450, so the player has no own-region allowance. The Chernobyl disc that played at `1` must be region-free/A+B. `1` = A only and `2` = B only on both the AU UB450 and the EU UB150. The README now includes a playback examples table for the tested player.
 
@@ -1192,7 +1192,7 @@ What the player actually does with these values, including why `7` falls back to
 
 **v5.7** — Verifies the config write. After writing and syncing, the script reads both region bytes back and logs `Config write VERIFIED` (with the `dd` return code) or `Config write MISMATCH`. This separates a failed write from a value that changes later, which is what happens on some UK and US players.
 
-**v5.6** — Added diagnostic checkpoints. Every key step now syncs a checkpoint to the log on the USB, so if the player kills the script early, the log shows exactly which step it reached. This helps debug players where the region change doesn't take effect. Also clarified that the trigger disc must use BD-Java (most major studio Blu-rays do; some boutique labels do not).
+**v5.6** — Added diagnostic checkpoints. Every key step now syncs a checkpoint to the log on the USB, so if the player kills the script early, the log shows exactly which step it reached. This helps debug players where the region change doesn't take effect. Also clarified that the warm-up disc must use BD-Java (most major studio Blu-rays do; some boutique labels do not).
 
 **v5.5** — Optimised for speed. Removed the web CLI probe (port 8383 is never available during disc playback — it was wasting 1–2 seconds on every run). Removed the secondary config file write. The config write now finishes in under a second, so the Blu-ray write is done before the player can kill the script.
 
