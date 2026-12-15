@@ -116,11 +116,9 @@ regions of the discs that played.
 | EU UB150EF-K (B) | 1.27 | Not confirmed | Not confirmed | `1` = A only. Other values = B. `7` is not region-free | Only after pulling the power cord. A normal power-off resets it |
 | UK DP-UB450EU-K (B) | 1.27 | Not confirmed | Not confirmed | Blu-ray A (DVD set to 1), reported 15 Dec 2026 | Held after a reboot (owner report). Normal power-off unknown |
 
-**Not compatible:** US players (firmware 1.13, the region reverts at boot)
-and the UB420, UB820 and UB9000 (encrypted firmware).
-
 **Not confirmed yet:** region C discs, DVD playback (no playback test
-reported), Methods 1 and 2 on UK and EU players, and the UB154 and UB159.
+reported), US players (reports say the region reverts at boot), Methods 1
+and 2 on UK and EU players, and the UB154 and UB159.
 
 ### Movies confirmed on v1.20 (14 Dec 2026)
 
@@ -992,13 +990,6 @@ region B.
 (unencrypted `PANA_DVD.FRM`) and the same MediaTek MT8581 platform. Download
 your model's firmware update and run `build.py` with it.
 
-**US models (DP-UB450P, DP-UB150P, firmware 1.13):** not compatible. The US
-firmware differs from the tested 1.27 units, and reports say the region
-reverts at boot.
-
-**UB420, UB820, UB9000:** not compatible. These models use encrypted firmware
-(`PANAEUSB.FRM`), so `build.py` cannot extract the boot classes.
-
 If you try it on a different model, please report back by opening an issue.
 
 ### Is this safe? Can it brick my player?
@@ -1023,8 +1014,8 @@ firmware update. Do not do it while the player is installing firmware.
 It stops with an error instead of guessing:
 
 - **`Error: no SquashFS filesystem found in firmware file.`**: the file is
-  encrypted (UB820/UB9000 images are). Use the `PANA_DVD.FRM` update file for
-  a UB450 or UB150. The BD-Java classes are the same across the platform.
+  encrypted. Use the `PANA_DVD.FRM` update file for a UB450 or UB150. The
+  BD-Java classes are the same across the platform.
 - **`Error: unsquashfs not found.`**: install it first (see
   [What you need](#what-you-need)).
 - **A `ValueError` such as `Pattern 04 B3 00 6D not found in class file` or
