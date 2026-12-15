@@ -1,7 +1,8 @@
 # DP-UB450 / UB150: Blu-ray region switch
 
-Play Blu-ray and DVD discs from other regions on a DP-UB450, DP-UB150 or a
-similar MediaTek-based player. You do not need to solder anything.
+Play Blu-ray discs from other regions on a DP-UB450, DP-UB150 or a similar
+MediaTek-based player. You do not need to solder anything. DVD region changes
+are included in Method 3, but they are not verified yet.
 
 > **New in v1.20 (15 Dec 2026):** HDMV-only discs (no `BDMV/JAR`) can now be
 > played. See [HDMV-only discs](#hdmv-only-discs-no-java).
@@ -134,9 +135,9 @@ first.
 
 | Method | Best for | Pros | Cons |
 |---|---|---|---|
-| **1 — automatic** | BD-J discs from any region | One stick, no per-disc value. The scanner reads each disc. Tested A, B and A+B. Menus keep working. | Only discs with Java (`BDMV/JAR`). Start with a warm-up disc after a boot. Some region A discs still fail. The stick stays in the player. |
+| **1 — automatic** | BD-J discs from any region | One stick, no per-disc value. The scanner reads each disc. Tested A, B and A+B. Menus keep working. | Only discs with Java (`BDMV/JAR`). Start with a warm-up disc after every power-on. Some region A discs still fail. The stick stays in the player. |
 | **2 — per-disc value** | a BD-J disc the scanner does not recognise, or a fixed value | Predictable one value. Same jar. No scan needed. | Only discs with Java. A strict region B disc needs `2`, which then locks out region A. The stick stays in the player. |
-| **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. Unplugging the player restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is unplugged. Uses AU/UK 1.27 addresses. Other models and versions are untested. |
+| **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. Turning the player off or unplugging it restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is turned off or unplugged. Uses AU/UK 1.27 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a warm-up disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
 
 ### Players and regions confirmed so far (15 Dec 2026)
@@ -157,11 +158,13 @@ and 2 on UK and EU players, and the UB154 and UB159.
 
 ## What you need
 
-- **DP-UB450 or DP-UB150** (tested on the UB450GN in Australia). It may also
-  work on the UB154 and UB159. See "Does this work on other models?" below.
+- **DP-UB450 or DP-UB150** (tested on the UB450GN in Australia, with UK and
+  EU owner reports below). It may also work on the UB154 and UB159. See
+  "Does this work on other models?" below.
 - **A USB drive.** Any size works. Format it as **FAT32**. Most drives already
   are. FAT16 also worked on the tested player.
-- **A computer** running Mac, Windows with WSL, or Linux.
+- **A computer** running Mac, Windows with WSL, or Linux, with Python 3 for
+  `make-usb.py`. It is pre-installed on Mac and most Linux systems.
 - **A Blu-ray with BD-J that the player can currently play.** This is the
   **warm-up disc** (see [What the words mean](#what-the-words-mean)). Use a
   disc from the player's own region, or a region-free/A+B disc. Most
@@ -178,7 +181,7 @@ not survive a future update. Tested on firmware 1.27 (Australian UB450GN).
 Panasonic's update file name ends in `_V127`. Other versions are untested.
 Method 3 uses the same firmware file for its build.
 
-> Warning: you need to be comfortable running commands in a terminal (for example, Windows Command Prompt). If you are not, ask someone else to run the steps for you.
+> Warning: you need to be comfortable running commands in a terminal (for example, Terminal on a Mac, or WSL on Windows). If you are not, ask someone else to run the steps for you.
 
 Every method needs the items above. **Method 3** (the region switcher) also
 needs:
@@ -187,8 +190,6 @@ needs:
   manufacturer's support site for the UB450 or UB150. It is the player's own
   firmware update, not an extra file. The player runs this version, and
   `build.py` reads the same file on your computer. One download serves both.
-- **Python 3.** It is pre-installed on Mac and most Linux systems. Windows
-  users can get it from [python.org](https://www.python.org/downloads/).
 - **unsquashfs**, to extract a file from the firmware:
   - macOS: `brew install squashfs`
   - Linux: `sudo apt install squashfs-tools` (often pre-installed)
@@ -215,7 +216,7 @@ Or click **Code → Download ZIP** on the [repository page](https://github.com/h
 
 ### 2. Build BDJ.jar (Method 3 only)
 
-Open a terminal (command prompt on Windows), go to the repository folder and run:
+Open a terminal (on Windows, use WSL), go to the repository folder and run:
 
 ```sh
 python3 build/build.py /path/to/PANA_DVD.FRM
@@ -244,10 +245,11 @@ python3 make-usb.py
 ```
 
 - **Method 1 (recommended):** press Return. It asks for the USB path (the
-  mounted drive, for example `/Volumes/USB` on a Mac) and the fallback region
-  (`1` = A by default, used when the scanner does not recognise a disc), then
-  writes the automatic stick: the helper jar, `run.sh`, `bd_region.txt` set to
-  `3`, `psr20_value.txt`, the two auto flags, and an empty `dvd_region.txt`.
+  mounted drive, for example `/Volumes/USB` on a Mac) and the region value for
+  the helper (`1` = A by default, used when the scanner does not recognise a
+  disc), then writes the automatic stick: the helper jar, `run.sh`,
+  `bd_region.txt` set to `3`, `psr20_value.txt`, the two auto flags, and an
+  empty `dvd_region.txt`.
 - **Method 2:** choose `2`. It writes the same jar without the auto flags,
   so every BD-J disc uses the value you give (default `1`).
 - **Method 3:** choose `3`. It asks for the Blu-ray region and the DVD
@@ -262,8 +264,9 @@ it removes the two auto flags. It asks before it replaces `BDJ_DEBUG`,
 `python3 make-usb.py --usb /Volumes/USB --yes` (the automatic stick) or
 `--method 3 --bd 2 --dvd skip --yes` (the region-switcher stick).
 
-The builder needs Python 3. The helper sticks do not need it. Use the builder
-or the manual copy in your method's setup section, not both.
+`make-usb.py` needs Python 3. A manual copy of the helper files needs no
+Python. Use the builder or the manual copy in your method's setup section,
+not both.
 
 **[Back to contents](#contents)**
 
@@ -366,11 +369,11 @@ file, it only loads and logs `MODE=load-only`. That is a safe check that the
 class runs.
 
 One setting stays on the player. `run.sh` saves the Blu-ray region byte as `3`
-(from `bd_region.txt`), and it stays after a power cycle. That `3` lets discs
-of either region start. The region the helper sets (PSR 20) is not saved. It
-lasts until the player is turned off or unplugged. With the stick out, the player plays its
-own region and refuses a disc locked to another region, with the usual region
-message. To write the original byte back, see
+(from `bd_region.txt`), and it stays after a power cycle. With the helper
+loaded, that `3` lets discs of either region start. The region the helper sets
+(PSR 20) is not saved. It lasts until the player is turned off or unplugged.
+With the stick out, the player plays its own region and refuses a disc locked
+to another region, with the usual region message. To write the original byte back, see
 [How to undo it](#how-to-undo-it).
 
 **[Back to contents](#contents)**
@@ -462,7 +465,7 @@ working menus, from one patch.
 
 **Region timing.** A newly inserted disc checks the region in its first
 seconds, before the helper runs (about 10 seconds after the disc's Java
-starts). That is why you start each boot with a warm-up disc. After that, the
+starts). That is why you start every power-on with a warm-up disc. After that, the
 register stays at that value for the session.
 
 ### The value to use
@@ -491,10 +494,11 @@ scanner finds. With neither, it logs `MODE=load-only`.
 3. On a computer, set the first line of `psr20_value.txt` to the value you
    need. Save the file.
 4. Eject the USB from the computer and put it back in the player.
-5. Insert a disc whose Java has not just started. Use a different disc, or any
-   disc after a power cycle. The helper reads the value about 10 seconds
-   after the disc's Java starts, then restores the player's interface, so the
-   disc's menu keeps working.
+5. Insert a warm-up disc whose Java has not just started: use a different
+   playable disc, or power-cycle the player and start with the warm-up disc.
+   The helper reads the new value about 10 seconds after the disc's Java
+   starts, then restores the player's interface, so the disc's menu keeps
+   working.
 
 The helper reads the value when a disc's Java starts. Reinserting the **same**
 disc can resume the previous playback instead. The helper then does not run
@@ -505,9 +509,9 @@ player. For the tested discs, `1` needs no change at all.
 
 - The USB must stay in the player while watching. Without it the player uses
   its own region (B on the Australian unit) and locked A discs are blocked.
-- The helper only runs for Blu-ray discs that have BD-J. DVDs are not
-  affected. Their region comes from the tool run in Method 3, plus the EEPROM
-  copy on some units. For a disc with no Java, see
+- The helper only runs for Blu-ray discs that have BD-J. It does not change a
+  DVD's region. DVD region changes come only from the Method 3 tool, and they
+  are not verified yet. For a disc with no Java, see
   [HDMV-only discs](#hdmv-only-discs-no-java).
 - A locked B disc that checks strictly needs `2`, which then locks out region
   A discs.
@@ -577,7 +581,8 @@ warm-up disc for the new region to switch back. See
 
 > **This method changes the player. A bad write can leave it unusable.**
 > Methods 1 and 2 store only the helper's `3`. This method writes the
-> player's **own** region setting, and it survives power-off. If the write is
+> player's **own** region setting, and it is stored in the player's config
+> file. If the write is
 > interrupted, or the value is wrong for your model or firmware, the player
 > can end up on the wrong region or stop starting correctly. The tool backs
 > up the original bytes on the stick before the first write
@@ -717,8 +722,8 @@ without switching.
 
 ## How to undo it
 
-**Methods 1 and 2 (the helper):** remove the USB stick and unplug the player.
-The player then plays its own region again. The region the helper sets is
+**Methods 1 and 2 (the helper):** remove the USB stick and turn the player off
+(or unplug it). The player then plays its own region again. The region the helper sets is
 never saved. The stored `3` stays on the player. To put the original byte back
 as well, follow the steps below.
 
@@ -879,7 +884,7 @@ also refuse a region-0 player.
 **Not for every disc, but the tested set plays with [Method 1](#method-1--automatic-per-disc-region) (the automatic helper).**
 Jigsaw (locked A), The Hurt Locker (locked B), Wall-E and Before Sunrise
 Criterion (locked A) and Chernobyl (A+B) all played with the same stick,
-working menus and no per-disc value. Start each boot with a warm-up disc (A+B,
+working menus and no per-disc value. Start every power-on with a warm-up disc (A+B,
 or any disc of its own region, locked is fine).
 v1.20 adds the
 [HDMV-only mode](#hdmv-only-discs-no-java). Kino Lorber's *Ilsa* (HDMV-only)
@@ -1089,15 +1094,17 @@ makes these changes:
 1. **Config file write.** It writes the Blu-ray region to the config file. It
    also writes the DVD region unless `dvd_region.txt` is empty. This works on
    the tested Australian player. On some UK, US and EU units the value does
-   not survive a reboot (under investigation). The DVD region also needs the
-   EEPROM write below to survive a reboot.
+   not survive a reboot: see
+   [The region went back to the old value after a reboot](#the-region-went-back-to-the-old-value-after-a-reboot).
+   The DVD region also needs the EEPROM write below to survive a reboot.
 2. **EEPROM direct write.** It writes the DVD region to the hardware EEPROM at
    offset `0x200`, where the firmware reads it at every boot. This is off
    unless a `DVD_EEPROM` file is on the USB. See
    [What about DVDs?](#what-about-dvds).
 
-The Blu-ray region is set to the value in `bd_region.txt` (1 = A by default),
-not to "all regions". The player stores any byte, but it uses its own region
+The Blu-ray region byte is set to the value in `bd_region.txt`: `1` = A,
+`2` = B, `4` = C, or `3` for the Methods 1 and 2 helper. It is not set to
+"all regions". The player stores any byte, but it uses its own region
 for values it does not recognise as a region. The helper uses that behaviour.
 With the byte at `3` **and the helper loaded**, the player starts the disc's
 Java. The disc's own check then compares its region with the player's region
@@ -1131,8 +1138,8 @@ For a disc with no Java, the helper cannot run on that disc. In HDMV-only
 mode, it runs on the BD-J warm-up disc and writes one byte in the player's
 in-memory ACFG region image. The player's own disc-start code reads that image
 and reports the region to the next disc. The stored config file is not
-written, so turning the player off or unplugging it resets it. The DVD region defaults to 1 (US)
-unless a `dvd_region.txt` file on the USB overrides it. The original values
+written, so turning the player off or unplugging it resets it. The DVD region
+defaults to 1 (US) unless a `dvd_region.txt` file on the USB overrides it. The original values
 are backed up to the USB first. No firmware is modified. No network connection
 is needed.
 
@@ -1189,10 +1196,10 @@ What the player actually does with these values, including why `7` falls back to
 
 **v1.20 (15 Dec 2026).** HDMV-only discs: session region write.
 
-- **What changed.** The helper can write the player's in-memory ACFG region image from a BD-J warm-up disc (`acfg_region.txt`). The next disc start then reports that region natively, so an HDMV-only disc plays. The write is one byte at `image + 237`, read back through the getter. The stored config file is not touched. Unplugging the player resets the write.
+- **What changed.** The helper can write the player's in-memory ACFG region image from a BD-J warm-up disc (`acfg_region.txt`). The next disc start then reports that region natively, so an HDMV-only disc plays. The write is one byte at `image + 237`, read back through the getter. The stored config file is not touched. Turning the player off or unplugging it resets the write.
 - **Why the old helper missed it.** The Java PSR 20 write happens on the Java side only. An HDMV disc starts no Java. The player's disc-start code reads the ACFG image (`0x80fe4e` -> `0x80fe5c`). The first attempt called the ACFG setter directly. It blocked in the BD-J thread and blanked the test player. The shipped path reads the image pointer and size with the read-word stub and uses the native copy write. The setter is not used.
 - **Tested 14 Dec 2026, AU UB450GN (firmware 1.27).** Read-only probe: `ACFG_NOW=2`. Warm-up write: `ACFG_BEFORE=2`, `ACFG_AFTER=1`, `RESTORED=4c142af0`. Jigsaw (locked A) then played as the next disc with the helper not setting PSR. The stored file byte 237 read `03` (unchanged). On a second AU UB450GN (firmware 1.27), a tester played Kino Lorber's *Ilsa* (HDMV-only) after a BD-J warm-up disc. Scream Factory's *Ghost Story* (BD-J) also played with the v1.20 stick.
-- **Limits.** One BD-J warm-up per power-on. The target HDMV disc cannot start the helper. The session region lasts until the player is unplugged. Uses AU/UK 1.27 addresses (US V113 differs). The region is chosen with `acfg_region.txt`.
+- **Limits.** One BD-J warm-up per power-on. The target HDMV disc cannot start the helper. The session region lasts until the player is turned off or unplugged. Uses AU/UK 1.27 addresses (US V113 differs). The region is chosen with `acfg_region.txt`.
 - **Artifacts.** `usb-files/BDJ-auto.jar` (1,310,540 bytes, SHA-256 `55087da5ba9eb6a05db9b83f5adabbcbc6f92ff7365f2d492d730ba1772af5b5`). `usb-files/acfg_region.txt`. README and USB-README updated. Released 15 Dec 2026 after the tester confirmation. The code and jar are unchanged from the 14 Dec pre-release.
 - **Docs.** The method chooser is now a three-step guide: try Method 1, check `BDMV/JAR` if a disc fails, and use Method 3 only when no stick is wanted. Method 2's two modes are named at the top, and the guide defines BD-J, HDMV-only and warm-up disc.
 
@@ -1212,7 +1219,7 @@ What the player actually does with these values, including why `7` falls back to
 **v5.17 (30 Oct 2026).** The per-disc helper restores the player's own interface. Disc menus keep working.
 
 - **The menu freeze is fixed.** The helper used to replace the player's misc-interface object at `0x010fec00` and leave it there. That object holds none of the player's data, so the disc's Java lost its key handling (Jigsaw, 29 Oct 2026). An experiment that installed the object without writing the register froze the menu the same way. That proved the replacement was the cause, not the region value. The helper now sets PSR 20. It scans writable memory for the player's real object (first word = the misc-interface vtable `0xc92b20`) and accepts it only when its `+0x10` backend points at real code. It then writes it back. The replacement lasts milliseconds. `patch_result.txt` shows `scan ranges=`, one `cand=` line per match, `passing=`, `restored=` and `get20 real=`. Verified on the player: Chernobyl (A+B), Jigsaw (locked A) and The Hurt Locker (locked B) all played with working menus in one session (30 Oct 2026).
-- **Start each boot with a warm-up disc** (A+B or the player's own region). A disc checks the region in its first seconds, before the helper runs (~10 s after the disc's Java starts). Later discs in the session see the register already set. The helper still reads PSR 20 first and skips everything when it already matches `psr20_value.txt`.
+- **Start each power-on with a warm-up disc** (A+B or the player's own region). A disc checks the region in its first seconds, before the helper runs (~10 s after the disc's Java starts). Later discs in the session see the register already set. The helper still reads PSR 20 first and skips everything when it already matches `psr20_value.txt`.
 - `usb-files/BDJ-region-helper.jar` rebuilt (1,305,156 bytes, SHA-256 `264c55126dae11b5dcababea5e92eea040157eaa00cd362634abc78ae4432d14`). `test_regionpatch_value.py` now has 12 checks (the map-permission parser, the restore path and the masked scan target). The ARM stubs are emulated under QEMU (12 checks, `testing/inprocess-experiment/experiments/restore/run_emu.sh`). During development the restore was gated by a `restore_enable.txt` file on the stick. The shipped helper always restores.
 
 **v5.16 (29 Oct 2026).** Per-disc helper demoted to experimental. Documentation and builder only. `run.sh` and the helper jar are byte-identical to v5.15, so nothing that runs on the player changed.
