@@ -82,8 +82,8 @@ read-only diagnostic).
 3. auto_region.txt should show MODE=acfg-write, ACFG_BEFORE=, ACFG_AFTER=1
    (or 2/4) and RESTORED=. The current disc's register is not changed.
 4. Without powering off, eject it and insert the HDMV disc. It should play.
-5. Unplugging the player returns it to its stored region. The next session
-   needs a warm-up disc again.
+5. Turning the player off or unplugging it returns it to its stored region.
+   The next session needs a warm-up disc again.
 
 Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware 1.27): Kino Lorber's
 Ilsa (HDMV-only, no BDMV/JAR) and Scream Factory's Ghost Story (BD-J) both

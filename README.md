@@ -34,11 +34,12 @@ disc, or one from the player's own region. Chernobyl is one tested example.
    warm-up disc. Wait for its menu, then 10 more seconds. Without powering
    off, eject it and insert the disc you want to watch.
 
-Keep the stick in the player while watching. Start every session with a
+Keep the stick in the player while watching. Start every power-on with a
 warm-up disc.
 
 Methods 1 and 2 store one setting on the player (the Blu-ray region byte, set
-to `3`). The region the helper sets lasts until the player is unplugged.
+to `3`). The region the helper sets lasts until the player is turned off or
+unplugged.
 Method 3 changes the player's own region, so read its warning first.
 
 If a disc still shows the region message, use
@@ -91,8 +92,8 @@ in the player while watching.
   disc's Java starts. It sets the player's region for the session.
 - **PSR 20:** the player's Blu-ray region register. A disc's menu reads it to
   check the disc's region.
-- **Warm-up disc:** the first disc after the player is powered on (or
-  unplugged and powered on again). It must be a BD-J disc the player can play
+- **Warm-up disc:** the first disc after the player is powered on, whether
+  with the remote or after unplugging it. It must be a BD-J disc the player can play
   without the helper: A+B, or a disc of the player's own region (locked is
   fine). The helper or script runs on it and sets the region. Wait for its
   menu, then eject it and insert the disc you want to watch. For an HDMV-only
@@ -367,7 +368,7 @@ class runs.
 One setting stays on the player. `run.sh` saves the Blu-ray region byte as `3`
 (from `bd_region.txt`), and it stays after a power cycle. That `3` lets discs
 of either region start. The region the helper sets (PSR 20) is not saved. It
-lasts until the player is unplugged. With the stick out, the player plays its
+lasts until the player is turned off or unplugged. With the stick out, the player plays its
 own region and refuses a disc locked to another region, with the usual region
 message. To write the original byte back, see
 [How to undo it](#how-to-undo-it).
@@ -389,8 +390,8 @@ disc's Java. The helper runs on it and sets the register for the session. The
 tested BD-J discs then played. Discs without Java need
 [HDMV-only mode](#hdmv-only-discs-no-java).
 
-The region the helper sets is not saved. Unplugging the player clears it, and
-the player starts again in its own region. The only stored change is the
+The region the helper sets is not saved. Turning the player off or unplugging
+it clears it, and the player starts again in its own region. The only stored change is the
 Blu-ray region byte `3`.
 
 ### Set up the USB (once)
@@ -535,7 +536,8 @@ New in v1.20. Some discs use the simpler HDMV menu system. They have no
 not reach their region check. For these discs the helper writes the player's
 in-memory region image instead. It does this from a BD-J warm-up disc. The
 next disc start reports that region natively. The stored config file is not
-changed, and the write lasts only until the player is unplugged.
+changed, and the write lasts only until the player is turned off or
+unplugged.
 Confirmed on 14 Dec 2026 on a tester's AU UB450GN (firmware 1.27). Kino
 Lorber's *Ilsa* (HDMV-only) and Scream Factory's *Ghost Story* (BD-J) both
 played with this stick and the warm-up steps below.
@@ -560,8 +562,8 @@ add `acfg_probe.txt` (the read-only diagnostic).
    `ACFG_BEFORE=`, `ACFG_AFTER=1` (or 2/4) and `RESTORED=`. The current
    disc's Java register is not changed.
 4. Without powering off, eject it and insert the HDMV disc. It should play.
-5. Unplugging the player returns it to its stored region. The next session
-   needs a warm-up disc again.
+5. Turning the player off or unplugging it returns it to its stored region.
+   The next session needs a warm-up disc again.
 
 If the HDMV disc still shows the region message, send `auto_region.txt`,
 `region_log.txt` and the exact message. Do not switch to Method 3. Method 3
@@ -739,8 +741,9 @@ the values from that first run, not necessarily the factory values.
 
 **Methods 1 and 2 are safe to try. Method 3 can leave the player unable to
 start.** Methods 1 and 2 store one byte on the player (the Blu-ray region
-byte, set to `3`). The region the helper sets is only in memory: unplugging
-the player clears it, and the player starts again in its own region. Method 3
+byte, set to `3`). The region the helper sets is only in memory: turning the
+player off or unplugging it clears it, and the player starts again in its own
+region. Method 3
 changes the player's own region, so read its warning first. With Method 3, the worst case
 is a wrong or interrupted write that leaves the player on the wrong region or
 unable to start. The backups and `RESTORE` are the recovery. They are untested on some
@@ -1128,7 +1131,7 @@ For a disc with no Java, the helper cannot run on that disc. In HDMV-only
 mode, it runs on the BD-J warm-up disc and writes one byte in the player's
 in-memory ACFG region image. The player's own disc-start code reads that image
 and reports the region to the next disc. The stored config file is not
-written, so unplugging the player resets it. The DVD region defaults to 1 (US)
+written, so turning the player off or unplugging it resets it. The DVD region defaults to 1 (US)
 unless a `dvd_region.txt` file on the USB overrides it. The original values
 are backed up to the USB first. No firmware is modified. No network connection
 is needed.
