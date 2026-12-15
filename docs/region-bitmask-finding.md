@@ -171,5 +171,9 @@ engine. The stored config file byte 237 read `03` (unchanged): the write is
 session-only. On 14 Dec 2026 a tester on a second AU UB450GN (firmware 1.27)
 confirmed that Kino Lorber's *Ilsa* (HDMV-only) played after a BD-J warm-up
 disc, and Scream Factory's *Ghost Story* (BD-J) also played with the v1.20
-stick.
+stick. On 15 Dec 2026 the same tester reported six more region A discs playing
+with v1.20: five HDMV-only discs (Vinegar Syndrome's *Five Card Stud* and
+*Charley One-Eye*, Yellow Veil Pictures' *They Call Her Death*, Kino Lorber's
+*A Fistful of Dynamite* and Severin Films' *The Psychic*) and one BD-J disc
+(Mondo Macabro's *Death Squad*).
 

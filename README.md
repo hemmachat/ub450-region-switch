@@ -551,6 +551,19 @@ played with this stick and the warm-up steps below.
 | *Ilsa* | Kino Lorber Blu-ray | HDMV-only (no `BDMV/JAR`) | `acfg_region.txt` = `1` |
 | *Ghost Story* | Scream Factory Blu-ray | BD-J | `acfg_region.txt` = `1` |
 
+On 15 Dec 2026 the same tester reported six more region A discs playing with
+v1.20 on the same AU UB450GN (firmware 1.27). All six are genuine region A
+discs and show the region lock screen without v1.20.
+
+| Movie | Disc | Java |
+|---|---|---|
+| *Five Card Stud* | Vinegar Syndrome Blu-ray | HDMV-only (no `BDMV/JAR`) |
+| *Charley One-Eye* | Vinegar Syndrome Blu-ray | HDMV-only (no `BDMV/JAR`) |
+| *They Call Her Death* | Yellow Veil Pictures Blu-ray | HDMV-only (no `BDMV/JAR`) |
+| *A Fistful of Dynamite* | Kino Lorber Blu-ray | HDMV-only (no `BDMV/JAR`) |
+| *Death Squad* | Mondo Macabro Blu-ray | BD-J |
+| *The Psychic* (also known as *Sette Note in Nero*) | Severin Films Blu-ray | HDMV-only (no `BDMV/JAR`) |
+
 Stick: the Method 2 files above, with `acfg_region.txt` on the root. Its
 first line is the region the HDMV disc needs: `1` = A, `2` = B, `4` = C.
 `psr20_value.txt` and the `auto_*` files are ignored in this mode.
@@ -826,14 +839,22 @@ the only reliable test:
   Deadly Friend, do have it, so check each disc
 - Kino Lorber's *Ilsa* (Blu-ray). A tester confirmed it has no `BDMV/JAR` and
   it played with [HDMV-only mode](#hdmv-only-discs-no-java)
+- Five more region A discs a tester confirmed have no `BDMV/JAR` and play
+  with [HDMV-only mode](#hdmv-only-discs-no-java): Vinegar Syndrome's *Five
+  Card Stud* and *Charley One-Eye*, Yellow Veil Pictures' *They Call Her
+  Death*, Kino Lorber's *A Fistful of Dynamite*, and Severin Films' *The
+  Psychic* (also known as *Sette Note in Nero*)
 
 The BD-J discs this project tested (Jigsaw, The Hurt Locker, Wall-E, Before
 Sunrise, Chernobyl) all played. The v1.20 HDMV-only path was confirmed on two
 AU UB450GN players (firmware 1.27). On ours, Jigsaw (locked A) played as the
 next disc. On a tester's player, Kino Lorber's *Ilsa* (HDMV-only) played
 after a warm-up disc, and Scream Factory's *Ghost Story* (BD-J) also played
-with the v1.20 stick. If a disc's menu appears but the helper leaves no entry
-on the stick, check for the JAR folder before assuming the helper failed.
+with the v1.20 stick. On 15 Dec 2026 the same tester reported six more region
+A discs playing with v1.20: the five HDMV-only discs above, and Mondo
+Macabro's *Death Squad* (BD-J). If a disc's menu appears but the helper leaves
+no entry on the stick, check for the JAR folder before assuming the helper
+failed.
 
 ### How do I check the disc has BD-J?
 

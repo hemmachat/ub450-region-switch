@@ -87,7 +87,12 @@ read-only diagnostic).
 
 Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware 1.27): Kino Lorber's
 Ilsa (HDMV-only, no BDMV/JAR) and Scream Factory's Ghost Story (BD-J) both
-played with this stick and the warm-up steps.
+played with this stick and the warm-up steps. On 15 Dec 2026 the same tester
+reported six more region A discs playing with v1.20: Five Card Stud and
+Charley One-Eye (Vinegar Syndrome, HDMV-only), They Call Her Death (Yellow
+Veil Pictures, HDMV-only), A Fistful of Dynamite (Kino Lorber, HDMV-only),
+Death Squad (Mondo Macabro, BD-J) and The Psychic (Severin Films, HDMV-only).
+All six show the region lock screen without v1.20.
 
 If the HDMV disc still shows the region message, send auto_region.txt,
 region_log.txt and the exact message. Do not switch to Method 3. Method 3
@@ -101,7 +106,9 @@ Warner rental discs, many small/European BD-Rs. Newer discs from smaller
 labels (some Kino Lorber and Scream Factory) can lack Java too, so the release
 year does not tell you. Check a disc on a computer: BDMV/JAR present means
 BD-J. No JAR means HDMV-only. Kino Lorber's Ilsa has no JAR and is HDMV-only.
-Scream Factory's Ghost Story has BD-J.
+Scream Factory's Ghost Story has BD-J. The tester confirmed no JAR on Five
+Card Stud, Charley One-Eye, They Call Her Death, A Fistful of Dynamite and
+The Psychic too. Mondo Macabro's Death Squad has BD-J.
 
 THE ONE RULE: after a power-on, start with a warm-up disc. A warm-up disc is
 a BD-J disc the player can play without the helper: a region-free / A+B disc,
