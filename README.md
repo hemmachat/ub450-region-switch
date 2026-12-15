@@ -104,6 +104,22 @@ first.
 | **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. Unplugging the player restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is unplugged. Uses AU/UK V127 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a warm-up disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
 
+### Players and regions confirmed so far (15 Dec 2026)
+
+This table sums up what owners have reported working. "Own region" is the
+region the player was sold for. The regions in the method columns are the
+regions of the discs that played.
+
+| Player (own region) | Firmware | Method 1: automatic | Method 2: per-disc value | Method 3: region switcher | Method 3: keeps the region? |
+|---|---|---|---|---|---|
+| AU UB450GN (B) | V127 | A, B and A+B discs. Region C untested | A and B. Value `1` plays A and some B discs (The Hurt Locker). A strict B disc needs `2`. HDMV-only discs tested at `1` | `1` = A, `2` = B. Region C untested | Yes: standby, settings change and cold boot |
+| EU UB150EF-K (B) | 1.27 | Not confirmed | Not confirmed | `1` = A only. Other values = B. `7` is not region-free | Only after pulling the power cord. A normal power-off resets it |
+| UK DP-UB450EU-K (B) | 1.27 | Not confirmed | Not confirmed | Blu-ray A (DVD set to 1), reported 15 Dec 2026 | Held after a reboot (owner report). Normal power-off unknown |
+
+**Not confirmed yet:** region C discs, DVD playback (no playback test
+reported), US players (reports say the region reverts at boot), Methods 1
+and 2 on UK and EU players, and the UB154, UB159, UB420, UB820 and UB9000.
+
 ### Movies confirmed on v1.20 (14 Dec 2026)
 
 A tester on a second AU UB450GN (firmware V127) played these two region A
@@ -135,6 +151,7 @@ Unplugging the player resets the region. The next session needs a warm-up disc a
 
 - [Which method should I use?](#which-method-should-i-use)
   - [What the words mean](#what-the-words-mean)
+  - [Players and regions confirmed so far](#players-and-regions-confirmed-so-far-15-dec-2026)
   - [Movies confirmed on v1.20](#movies-confirmed-on-v120-14-dec-2026)
 - [What you need](#what-you-need)
 - [Common setup](#common-setup)
@@ -582,8 +599,9 @@ warm-up disc for the new region to switch back. See
 > them, create an empty `RESTORE` file on the stick and run it once. That
 > recovery has not been tested on every model. **Only use this method on a
 > player you can afford to lose.** Tested units: AU UB450GN (keeps the value),
-> an EU UB150 (needs the cord pull), and UK/US units (some rewrite their
-> config at a clean power-off, so unplug at the wall).
+> a UK UB450EU-K (firmware 1.27, plays region A, reported 15 Dec 2026), an
+> EU UB150 (needs the cord pull), and UK/US units (some rewrite their config
+> at a clean power-off, so unplug at the wall).
 >
 > **Check that you can switch back first.** Every change, including
 > `RESTORE`, needs a warm-up disc that plays in the region the player is set
@@ -697,6 +715,12 @@ The full list of files the tool writes is in
 
 Then repeat [Run it](#run-it) and unplug the player at the end.
 
+**Tip: keep one stick for each region.** Run `make-usb.py` twice, once with
+`--method 3 --bd 1` and once with `--method 3 --bd 2` (and the same `--dvd`
+choice on both). Label the sticks. To switch, plug in the stick for the new
+region and repeat [Run it](#run-it). The disc you use to start the tool must
+still play in the region the player is set to now.
+
 Tested on a DP-UB450GN (Australia, firmware V127), 26-29 Oct 2026. Jigsaw
 (locked A) plays with `1`. The Hurt Locker (locked B) plays with `2`, and with
 `7`, which the player treats as its own region. Chernobyl (A+B) plays with any
@@ -771,6 +795,11 @@ the screen helps.
 **[Back to contents](#contents)**
 
 ## Help test US, UK and EU players
+
+**Update 15 Dec 2026:** a UK owner reported Method 3 working on a
+DP-UB450EU-K (firmware 1.27), with the Blu-ray region set to A and the DVD
+region to 1. The setting held after a reboot. Whether a normal power-off
+keeps it is still open. That is the question below.
 
 On some US, UK and EU units, the player writes the region but shows the old
 value again after a clean power-off. If you have such a player and a disc from
@@ -947,6 +976,11 @@ can still refuse. This project does not provide true all-region firmware.
 ### Does this work on other models?
 
 It was built and tested on a DP-UB450GN (Australia, firmware V127). The script finds the region settings dynamically, so it adapts to different firmware layouts.
+
+**DP-UB450EU-K (UK, firmware 1.27):** a UK owner reported Method 3 working
+on 15 Dec 2026. They set the Blu-ray region to A and the DVD region to 1, and
+the setting held after a reboot. Whether it holds after a normal power-off is
+still open. See [Help test US, UK and EU players](#help-test-us-uk-and-eu-players).
 
 **UB150, UB154, UB159:** likely to work. They use the same firmware family
 (unencrypted `PANA_DVD.FRM`) and the same MediaTek MT8581 platform. Download
