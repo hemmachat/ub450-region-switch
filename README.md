@@ -12,9 +12,10 @@ are included in Method 3, but they are not verified yet.
 Play discs from either region on a tested DP-UB450 or DP-UB150 with one USB
 stick left in. Method 1 is the default in `make-usb.py` and works for most
 discs that have Java menus (BD-J). It does not work for discs with no Java
-menus (HDMV-only), and many boutique and smaller-label discs are HDMV-only.
-For those discs, use the [decision matrix](#decision-matrix) to pick Method 2
-(HDMV-only mode) or Method 3. Tested players are in
+menus (HDMV-only). Many boutique and smaller-label discs are HDMV-only, for
+example discs from Kino Lorber, Vinegar Syndrome, Severin Films and Yellow
+Veil Pictures. For those discs, use the [decision matrix](#decision-matrix)
+to pick Method 2 (HDMV-only mode) or Method 3. Tested players are in
 [Players and regions confirmed so far](#players-and-regions-confirmed-so-far-15-dec-2026).
 
 **You need:** a DP-UB450 or DP-UB150, a FAT32 USB stick, a computer with
@@ -84,9 +85,10 @@ other methods, details and troubleshooting.
 ## Which method should I use?
 
 **Watching boutique or smaller-label discs?** Many of their discs have no
-Java menus (HDMV-only), so Method 1 cannot start on them. Use **Method 2,
-HDMV-only mode** (`acfg_region.txt`), or **Method 3** if you do not want a
-stick in the player.
+Java menus (HDMV-only), so Method 1 cannot start on them. Examples include
+discs from Kino Lorber, Vinegar Syndrome, Severin Films and Yellow Veil
+Pictures. Use **Method 2, HDMV-only mode** (`acfg_region.txt`), or
+**Method 3** if you do not want a stick in the player.
 
 **Watching major-studio discs?** Start with Method 1. It handles most discs
 with Java menus (BD-J).
@@ -154,7 +156,8 @@ Open the disc on a computer and look for a folder called `BDMV/JAR`:
 If you cannot check the disc and mostly watch major-studio discs, try Method 1
 first. If `auto_region.txt` does not change when that disc starts, the disc is
 probably HDMV-only. Then use the HDMV-only mode. If you mostly watch boutique
-or smaller-label discs, start with HDMV-only mode.
+or smaller-label discs (for example, Kino Lorber or Vinegar Syndrome), start
+with HDMV-only mode.
 
 ### 3. Only if you want no USB stick in the player
 
@@ -170,7 +173,7 @@ first.
 |---|---|---|---|
 | **1 — automatic** | BD-J discs from any region (most major-studio discs) | One stick, no per-disc value. The scanner reads each disc. Tested A, B and A+B. Menus keep working. | Only discs with Java (`BDMV/JAR`). Start with a warm-up disc after every power-on. Some region A discs still fail. The stick stays in the player. |
 | **2 — per-disc value** | a BD-J disc the scanner does not recognise, or a fixed value | Predictable one value. Same jar. No scan needed. | Only discs with Java. A strict region B disc needs `2`, which then locks out region A. The stick stays in the player. |
-| **2 — HDMV-only mode** (new in v1.20) | **HDMV-only** discs (no `BDMV/JAR`), common from boutique and smaller labels. Plays BD-J discs too | Plays discs with no Java. The write is session-only. Turning the player off or unplugging it restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is turned off or unplugged. Uses AU/UK 1.27 addresses. Other models and versions are untested. |
+| **2 — HDMV-only mode** (new in v1.20) | **HDMV-only** discs (no `BDMV/JAR`), common from boutique labels such as Kino Lorber, Vinegar Syndrome, Severin Films and Yellow Veil Pictures. Plays BD-J discs too | Plays discs with no Java. The write is session-only. Turning the player off or unplugging it restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is turned off or unplugged. Uses AU/UK 1.27 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a warm-up disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
 
 ### Players and regions confirmed so far (15 Dec 2026)
@@ -571,9 +574,10 @@ screen stays blank, send that file plus your `psr20_value.txt` (see
 ### HDMV-only discs (no Java)
 
 New in v1.20. Some discs use the simpler HDMV menu system. They have no
-`BDMV/JAR`. Many boutique and smaller-label discs are HDMV-only. The helper
-cannot start on them, so the Java register it sets does not reach their region
-check. For these discs the helper writes the player's
+`BDMV/JAR`. Many boutique and smaller-label discs are HDMV-only, for example
+discs from Kino Lorber, Vinegar Syndrome, Severin Films and Yellow Veil
+Pictures. The helper cannot start on them, so the Java register it sets does
+not reach their region check. For these discs the helper writes the player's
 in-memory region image instead. It does this from a BD-J warm-up disc. The
 next disc start reports that region natively. The stored config file is not
 changed, and the write lasts only until the player is turned off or
