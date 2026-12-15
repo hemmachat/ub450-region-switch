@@ -13,7 +13,7 @@ player's own region, so read its warning before you use it.
 > **v1.20 (15 Dec 2026): HDMV-only discs (no `BDMV/JAR`) can now be played.**
 > The helper sets the region from a BD-J warm-up disc, then you insert the
 > HDMV disc. The write lasts until the player is unplugged. On a tester's AU
-> UB450GN (firmware V127), Kino Lorber's *Ilsa* (HDMV-only)
+> UB450GN (firmware 1.27), Kino Lorber's *Ilsa* (HDMV-only)
 > played after a warm-up disc, and Scream Factory's *Ghost Story* (BD-J) also
 > played with the v1.20 stick. See
 > [HDMV-only discs](#hdmv-only-discs-no-java).
@@ -101,7 +101,7 @@ first.
 |---|---|---|---|
 | **1 — automatic** | BD-J discs from any region | One stick, no per-disc value. The scanner reads each disc. Tested A, B and A+B. Menus keep working. | Only discs with Java (`BDMV/JAR`). Start with a warm-up disc after a boot. Some region A discs still fail. The stick stays in the player. |
 | **2 — per-disc value** | a BD-J disc the scanner does not recognise, or a fixed value | Predictable one value. Same jar. No scan needed. | Only discs with Java. A strict region B disc needs `2`, which then locks out region A. The stick stays in the player. |
-| **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. Unplugging the player restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is unplugged. Uses AU/UK V127 addresses. Other models and versions are untested. |
+| **2 — HDMV-only mode** (new in v1.20) | a disc with **no** `BDMV/JAR` (HDMV menus) | Plays discs with no Java. The write is session-only. Unplugging the player restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is unplugged. Uses AU/UK 1.27 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a warm-up disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
 
 ### Players and regions confirmed so far (15 Dec 2026)
@@ -112,7 +112,7 @@ regions of the discs that played.
 
 | Player (own region) | Firmware | Method 1: automatic | Method 2: per-disc value | Method 3: region switcher | Method 3: keeps the region? |
 |---|---|---|---|---|---|
-| AU UB450GN (B) | V127 | A, B and A+B discs. Region C untested | A and B. Value `1` plays A and some B discs (The Hurt Locker). A strict B disc needs `2`. HDMV-only discs tested at `1` | `1` = A, `2` = B. Region C untested | Yes: standby, settings change and cold boot |
+| AU UB450GN (B) | 1.27 | A, B and A+B discs. Region C untested | A and B. Value `1` plays A and some B discs (The Hurt Locker). A strict B disc needs `2`. HDMV-only discs tested at `1` | `1` = A, `2` = B. Region C untested | Yes: standby, settings change and cold boot |
 | EU UB150EF-K (B) | 1.27 | Not confirmed | Not confirmed | `1` = A only. Other values = B. `7` is not region-free | Only after pulling the power cord. A normal power-off resets it |
 | UK DP-UB450EU-K (B) | 1.27 | Not confirmed | Not confirmed | Blu-ray A (DVD set to 1), reported 15 Dec 2026 | Held after a reboot (owner report). Normal power-off unknown |
 
@@ -122,7 +122,7 @@ and 2 on UK and EU players, and the UB154, UB159, UB420, UB820 and UB9000.
 
 ### Movies confirmed on v1.20 (14 Dec 2026)
 
-A tester on a second AU UB450GN (firmware V127) played these two region A
+A tester on a second AU UB450GN (firmware 1.27) played these two region A
 discs with the v1.20 stick:
 
 | Movie | Disc | Java | Stick setting |
@@ -179,9 +179,9 @@ Unplugging the player resets the region. The next session needs a warm-up disc a
 
 **Update your player's firmware first.** Use Setup → System → Firmware Update
 on the player itself. Do this before you start, because a region change might
-not survive a future update. Tested on firmware V127 (Australian UB450GN).
-Other versions are untested. Method 3 uses the same firmware file for its
-build.
+not survive a future update. Tested on firmware 1.27 (Australian UB450GN).
+Panasonic's update file name ends in `_V127`. Other versions are untested.
+Method 3 uses the same firmware file for its build.
 
 - **DP-UB450 or DP-UB150** (tested on the UB450GN in Australia). It may also
   work on the UB154 and UB159. See "Does this work on other models?" below.
@@ -423,7 +423,7 @@ If the stick was used for Method 1 before, delete `auto_scan.txt` and
 the fixed value. With both files present, the stick behaves like Method 1.
 
 The jar is the same as Method 1's (`usb-files/BDJ-auto.jar`), built from the
-Australian V127 firmware. Copy the files to the **root** of the stick.
+Australian 1.27 firmware. Copy the files to the **root** of the stick.
 `docs/region-bitmask-finding.md` explains why this works and what `3` means.
 
 ### First run (once)
@@ -557,7 +557,7 @@ not reach their region check. For these discs the helper writes the player's
 in-memory region image instead. It does this from a BD-J warm-up disc. The
 next disc start reports that region natively. The stored config file is not
 changed, and the write lasts only until the player is unplugged.
-Confirmed on 14 Dec 2026 on a tester's AU UB450GN (firmware V127). Kino
+Confirmed on 14 Dec 2026 on a tester's AU UB450GN (firmware 1.27). Kino
 Lorber's *Ilsa* (HDMV-only) and Scream Factory's *Ghost Story* (BD-J) both
 played with this stick and the warm-up steps below.
 
@@ -721,7 +721,7 @@ choice on both). Label the sticks. To switch, plug in the stick for the new
 region and repeat [Run it](#run-it). The disc you use to start the tool must
 still play in the region the player is set to now.
 
-Tested on a DP-UB450GN (Australia, firmware V127), 26-29 Oct 2026. Jigsaw
+Tested on a DP-UB450GN (Australia, firmware 1.27), 26-29 Oct 2026. Jigsaw
 (locked A) plays with `1`. The Hurt Locker (locked B) plays with `2`, and with
 `7`, which the player treats as its own region. Chernobyl (A+B) plays with any
 value. [Method 2](#method-2--per-disc-value) is the way to play both regions
@@ -870,7 +870,7 @@ the only reliable test:
 
 The BD-J discs this project tested (Jigsaw, The Hurt Locker, Wall-E, Before
 Sunrise, Chernobyl) all played. The v1.20 HDMV-only path was confirmed on two
-AU UB450GN players (firmware V127). On ours, Jigsaw (locked A) played as the
+AU UB450GN players (firmware 1.27). On ours, Jigsaw (locked A) played as the
 next disc. On a tester's player, Kino Lorber's *Ilsa* (HDMV-only) played
 after a warm-up disc, and Scream Factory's *Ghost Story* (BD-J) also played
 with the v1.20 stick. If a disc's menu appears but the helper leaves no entry
@@ -975,7 +975,7 @@ can still refuse. This project does not provide true all-region firmware.
 
 ### Does this work on other models?
 
-It was built and tested on a DP-UB450GN (Australia, firmware V127). The script finds the region settings dynamically, so it adapts to different firmware layouts.
+It was built and tested on a DP-UB450GN (Australia, firmware 1.27). The script finds the region settings dynamically, so it adapts to different firmware layouts.
 
 **DP-UB450EU-K (UK, firmware 1.27):** a UK owner reported Method 3 working
 on 15 Dec 2026. They set the Blu-ray region to A and the DVD region to 1, and
@@ -1023,7 +1023,7 @@ It stops with an error instead of guessing:
   [What you need](#what-you-need)).
 - **A `ValueError` such as `Pattern 04 B3 00 6D not found in class file` or
   `Last bytecode is … expected return`**: your firmware's classes differ from
-  the tested one (AU V127). Nothing has been changed on the player. Open an
+  the tested one (AU 1.27). Nothing has been changed on the player. Open an
   issue with your model and firmware version.
 
 The player side also stops safely. If the region keys are not where the tool expects them, it writes `REGION_FREE_FAILED.txt` with the reason (see [Something not working?](#something-not-working-send-us-these-files)).
@@ -1186,8 +1186,8 @@ What the player actually does with these values, including why `7` falls back to
 
 - **What changed.** The helper can write the player's in-memory ACFG region image from a BD-J warm-up disc (`acfg_region.txt`). The next disc start then reports that region natively, so an HDMV-only disc plays. The write is one byte at `image + 237`, read back through the getter. The stored config file is not touched. Unplugging the player resets the write.
 - **Why the old helper missed it.** The Java PSR 20 write happens on the Java side only. An HDMV disc starts no Java. The player's disc-start code reads the ACFG image (`0x80fe4e` -> `0x80fe5c`). The first attempt called the ACFG setter directly. It blocked in the BD-J thread and blanked the test player. The shipped path reads the image pointer and size with the read-word stub and uses the native copy write. The setter is not used.
-- **Tested 14 Dec 2026, AU UB450GN (firmware V127).** Read-only probe: `ACFG_NOW=2`. Warm-up write: `ACFG_BEFORE=2`, `ACFG_AFTER=1`, `RESTORED=4c142af0`. Jigsaw (locked A) then played as the next disc with the helper not setting PSR. The stored file byte 237 read `03` (unchanged). On a second AU UB450GN (firmware V127), a tester played Kino Lorber's *Ilsa* (HDMV-only) after a BD-J warm-up disc. Scream Factory's *Ghost Story* (BD-J) also played with the v1.20 stick.
-- **Limits.** One BD-J warm-up per power-on. The target HDMV disc cannot start the helper. The session region lasts until the player is unplugged. Uses AU/UK V127 addresses (US V113 differs). The region is chosen with `acfg_region.txt`.
+- **Tested 14 Dec 2026, AU UB450GN (firmware 1.27).** Read-only probe: `ACFG_NOW=2`. Warm-up write: `ACFG_BEFORE=2`, `ACFG_AFTER=1`, `RESTORED=4c142af0`. Jigsaw (locked A) then played as the next disc with the helper not setting PSR. The stored file byte 237 read `03` (unchanged). On a second AU UB450GN (firmware 1.27), a tester played Kino Lorber's *Ilsa* (HDMV-only) after a BD-J warm-up disc. Scream Factory's *Ghost Story* (BD-J) also played with the v1.20 stick.
+- **Limits.** One BD-J warm-up per power-on. The target HDMV disc cannot start the helper. The session region lasts until the player is unplugged. Uses AU/UK 1.27 addresses (US V113 differs). The region is chosen with `acfg_region.txt`.
 - **Artifacts.** `usb-files/BDJ-auto.jar` (1,310,540 bytes, SHA-256 `55087da5ba9eb6a05db9b83f5adabbcbc6f92ff7365f2d492d730ba1772af5b5`). `usb-files/acfg_region.txt`. README and USB-README updated. Released 15 Dec 2026 after the tester confirmation. The code and jar are unchanged from the 14 Dec pre-release.
 - **Docs.** The method chooser is now a three-step guide: try Method 1, check `BDMV/JAR` if a disc fails, and use Method 3 only when no stick is wanted. Method 2's two modes are named at the top, and the guide defines BD-J, HDMV-only and warm-up disc.
 

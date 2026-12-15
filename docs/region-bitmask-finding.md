@@ -168,7 +168,7 @@ image went from 2 to 1 (`ACFG_BEFORE=2`, `ACFG_AFTER=1`, `ACFG_WRITE=ok`,
 (Jigsaw) then played as the next disc in the same session, with the helper in
 write mode and not setting PSR, so the ACFG image reached the disc-start
 engine. The stored config file byte 237 read `03` (unchanged): the write is
-session-only. On 14 Dec 2026 a tester on a second AU UB450GN (firmware V127)
+session-only. On 14 Dec 2026 a tester on a second AU UB450GN (firmware 1.27)
 confirmed that Kino Lorber's *Ilsa* (HDMV-only) played after a BD-J warm-up
 disc, and Scream Factory's *Ghost Story* (BD-J) also played with the v1.20
 stick.

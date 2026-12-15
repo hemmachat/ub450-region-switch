@@ -85,7 +85,7 @@ read-only diagnostic).
 5. Unplugging the player returns it to its stored region. The next session
    needs a warm-up disc again.
 
-Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware V127): Kino Lorber's
+Confirmed 14 Dec 2026 on a tester's AU UB450GN (firmware 1.27): Kino Lorber's
 Ilsa (HDMV-only, no BDMV/JAR) and Scream Factory's Ghost Story (BD-J) both
 played with this stick and the warm-up steps.
 
