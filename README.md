@@ -16,7 +16,7 @@ menus (HDMV-only). Many boutique and smaller-label discs are HDMV-only, for
 example discs from Kino Lorber, Vinegar Syndrome, Severin Films and Yellow
 Veil Pictures. For those discs, use the [decision matrix](#decision-matrix)
 to pick Method 2 (HDMV-only mode) or Method 3. Tested players are in
-[Players and regions confirmed so far](#players-and-regions-confirmed-so-far-15-dec-2026).
+[Players and regions confirmed so far](#players-and-regions-confirmed-so-far-26-dec-2026).
 
 **You need:** a DP-UB450 or DP-UB150, a FAT32 USB stick, a computer with
 Python 3 and a terminal (Mac, Linux, or Windows with WSL), and a **warm-up
@@ -63,7 +63,7 @@ other methods, details and troubleshooting.
 - [Which method should I use?](#which-method-should-i-use)
   - [Decision matrix](#decision-matrix)
   - [What the words mean](#what-the-words-mean)
-  - [Players and regions confirmed so far](#players-and-regions-confirmed-so-far-15-dec-2026)
+  - [Players and regions confirmed so far](#players-and-regions-confirmed-so-far-26-dec-2026)
 - [What you need](#what-you-need)
 - [Common setup](#common-setup)
 - [Make the USB automatically (optional)](#make-the-usb-automatically-optional)
@@ -176,7 +176,7 @@ first.
 | **2 — HDMV-only mode** (new in v1.20) | **HDMV-only** discs (no `BDMV/JAR`), common from boutique labels such as Kino Lorber, Vinegar Syndrome, Severin Films and Yellow Veil Pictures. Plays BD-J discs too | Plays discs with no Java. The write is session-only. Turning the player off or unplugging it restores the stored region. No risk of leaving the player set to the wrong region. | One BD-J warm-up disc per power-on. The HDMV disc must go in second. The value is manual. The session is one region, so a disc of the other region may be refused until the player is turned off or unplugged. Uses AU/UK 1.27 addresses. Other models and versions are untested. |
 | **3 — region switcher** | one region only, no stick while watching. HDMV discs too. | No Java needed on the watched disc. No stick. No warm-up per session. | Changes the player's stored region. One region at a time. Every change, including the way back, needs a warm-up disc that plays in the region the player is set to now. Without one the player can stay stuck. Only use on a player you can afford to lose. |
 
-### Players and regions confirmed so far (15 Dec 2026)
+### Players and regions confirmed so far (26 Dec 2026)
 
 This table sums up what owners have reported working. "Own region" is the
 region the player was sold for. The regions in the method columns are the
@@ -186,16 +186,18 @@ regions of the discs that played.
 |---|---|---|---|---|---|
 | AU UB450GN (B) | 1.27 | A, B and A+B discs. Region C untested | A and B. Value `1` plays A and some B discs (The Hurt Locker). A strict B disc needs `2`. HDMV-only discs tested at `1` | `1` = A, `2` = B. Region C untested | Yes: standby, settings change and cold boot |
 | EU UB150EF-K (B) | 1.27 | Not confirmed | Not confirmed | `1` = A only. Other values = B. `7` is not region-free | Only after pulling the power cord. A normal power-off resets it |
+| EU DP-UB154EG (B) | 1.27 | Yes, reported 26 Dec 2026 with v1.20. Seven Samurai (edition not stated) played after a warm-up disc, and did not play without the stick | Not confirmed | Not confirmed | Not confirmed |
 | UK DP-UB450EU-K (B) | 1.27 | Not confirmed | Not confirmed | Blu-ray A (DVD set to 1), reported 15 Dec 2026 | Held after a reboot (owner report). Normal power-off unknown |
 
 **Not confirmed yet:** region C discs, DVD playback (no playback test
-reported), US players (reports say the region reverts at boot), Methods 1
-and 2 on UK and EU players, and the UB154 and UB159.
+reported), US players (reports say the region reverts at boot), Method 1
+on UK players and the EU UB150, Method 2 on UK and EU players, and the UB159.
 
 ## What you need
 
 - **DP-UB450 or DP-UB150** (tested on the UB450GN in Australia, with UK and
-  EU owner reports below). It may also work on the UB154 and UB159. See
+  EU owner reports below). A German owner reported Method 1 working on a
+  DP-UB154EG. It may also work on the UB159. See
   "Does this work on other models?" below.
 - **A USB drive.** Any size works. Format it as **FAT32**. Most drives already
   are. FAT16 also worked on the tested player.
@@ -822,7 +824,8 @@ Unknown. If a firmware update resets the region, repeat the process.
 
 **Confirmed working: the DP-UB450GN (Australia, firmware 1.27) with Methods
 1 to 3, and the UB150EF-K (firmware 1.27) with Method 3. A UK owner reported
-Method 3 working on a DP-UB450EU-K. The UB154 and UB159 are untested.** The
+Method 3 working on a DP-UB450EU-K. A German owner reported Method 1 working
+on a DP-UB154EG. The UB159 is untested.** The
 script finds the region settings dynamically, so it adapts to different
 firmware layouts.
 
@@ -835,9 +838,15 @@ still open. See [Help test US, UK and EU players](#help-test-us-uk-and-eu-player
 unit reported that at `1` only region A discs play. Set `2` to return to
 region B.
 
-**UB154, UB159:** untested. They use the same firmware family
-(unencrypted `PANA_DVD.FRM`) and the same MediaTek MT8581 platform. Download
-your model's firmware update and run `build.py` with it.
+**DP-UB154EG (Germany, firmware 1.27):** an owner reported Method 1 working
+with v1.20 on 26 Dec 2026. Seven Samurai did not play without the USB stick.
+It played after a European warm-up disc, with no power-off in between. Normal
+standby and restart have not been tested yet. Methods 2 and 3 are not
+confirmed on this model.
+
+**UB159:** untested. It uses the same firmware family (unencrypted
+`PANA_DVD.FRM`) and the same MediaTek MT8581 platform. Download your model's
+firmware update and run `build.py` with it.
 
 If you try it on a different model, please report back by opening an issue.
 
